@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Samarkand to Nara</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column for the story, a wide scrolling weather strip and a plan board where stays are moved and resized. */
+:root{
+  --paper:#F3F4EF; --surface:#FFFFFF; --ink:#1B2330; --muted:#586272; --line:#D8DCD3;
+  --lapis:#1D4E89; --tile:#1E8783; --saffron:#B97C12; --cinnabar:#BD3F2A;
+  --s3:#2A9D8F; --s2:#A6D6CC; --s1:#ECE4CF; --s0:#E4B0A6; --sx:#F0F0EC;
+  --uz:#1E8783; --jp:#BD3F2A; --tr:#B97C12; --tv:#8A93A0; --kr:#3A5BA8; --hk:#8C3D78;
+  --good:#2E7D4F; --soft:#E9ECE4;
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --body:"Figtree",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --cw:11px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#11151B; --surface:#192029; --ink:#E7EAE4; --muted:#9BA4AF; --line:#2B333E;
+    --lapis:#86AEE6; --tile:#4EC0BA; --saffron:#E1A847; --cinnabar:#E8705A;
+    --s3:#2C9A8D; --s2:#1E5C57; --s1:#3A382F; --s0:#5E3029; --sx:#1A1F26;
+    --uz:#3FB0AA; --jp:#E06650; --tr:#D69A35; --tv:#6E7784; --kr:#86A3E8; --hk:#D98CC4;
+    --good:#5FC189; --soft:#202832;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#11151B; --surface:#192029; --ink:#E7EAE4; --muted:#9BA4AF; --line:#2B333E;
+  --lapis:#86AEE6; --tile:#4EC0BA; --saffron:#E1A847; --cinnabar:#E8705A;
+  --s3:#2C9A8D; --s2:#1E5C57; --s1:#3A382F; --s0:#5E3029; --sx:#1A1F26;
+  --uz:#3FB0AA; --jp:#E06650; --tr:#D69A35; --tv:#6E7784; --kr:#86A3E8; --hk:#D98CC4;
+  --good:#5FC189; --soft:#202832;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto}
+.col{max-width:680px}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:.4rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:62ch}
+section{padding-block:48px 8px;display:grid;gap:20px}
+a{color:var(--lapis)}
+:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:56px 12px;display:grid;gap:18px}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-family:var(--mono);font-size:.85rem}
+.route span{padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.route .uz{border-color:var(--uz);color:var(--uz)}
+.route .jp{border-color:var(--jp);color:var(--jp)}
+.route .kr{border-color:var(--kr);color:var(--kr)}.route .hk{border-color:var(--hk);color:var(--hk)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.pcard{display:grid;gap:8px;text-align:left;padding:14px 16px;border-radius:10px;align-content:start}
+.pcard[aria-pressed="true"]{border:2px solid var(--ink);padding:13px 15px}
+.pcard .ph{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pcard .ph b{font-family:var(--display);font-size:1.25rem}
+.pcard .ph small{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.pcard .ph>div{display:grid;gap:4px}
+.pstat{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap;text-align:right;background:var(--soft);border-radius:8px;padding:7px 10px;font-family:var(--mono);font-size:.72rem;color:var(--muted);line-height:1.25}
+.pstat b{font-family:var(--display);font-size:1.35rem;line-height:1.1;color:var(--ink);font-weight:600}
+.pstat span{display:block}
+.pstat .sw{color:var(--good);font-weight:600;font-size:.8rem}
+.pcard .route{font-size:.7rem;gap:4px 5px}.pcard .route span{padding:1px 6px}
+.pcard .pk{display:grid;gap:3px;font-size:.84rem;color:var(--muted)}
+.pcard .pk b{color:var(--ink);font-weight:600}
+.pcard .pgo{font-size:.8rem;color:var(--lapis)}
+.route i{color:var(--muted);font-style:normal}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.why div{border-top:2px solid var(--ink);padding-top:10px;display:grid;gap:4px}
+.why b{font-family:var(--display);font-size:1.1rem}
+.why p{color:var(--muted);font-size:.95rem}
+
+/* calendar */
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;color:var(--muted);align-items:center}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.calbox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px 12px 8px}
+.cal{display:grid;grid-template-columns:148px calc(var(--cw) * 92);row-gap:3px;width:max-content}
+.cal .lab{font-size:.8rem;padding-right:10px;white-space:nowrap;align-self:center;position:sticky;left:-12px;background:var(--surface);z-index:2;padding-left:2px}
+.cal .lab small{color:var(--muted)}
+.cal .grp{grid-column:1 / -1;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 0 2px}
+.cells{display:grid;grid-template-columns:repeat(92,var(--cw));height:18px;position:relative}
+.cells i{display:block;height:100%;border-right:1px solid var(--surface)}
+.cells i.mon{border-left:1px solid var(--surface)}
+.cells i.on{box-shadow:inset 0 -4px 0 var(--ink)}
+.c0{background:var(--s0)}.c1{background:var(--s1)}.c2{background:var(--s2)}.c3{background:var(--s3)}.cx{background:var(--sx)}
+.months{display:grid;grid-template-columns:repeat(92,var(--cw));font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.months b{font-weight:500;color:var(--ink);border-left:1px solid var(--line);padding-left:4px}
+.ticks{display:grid;grid-template-columns:repeat(92,var(--cw));font-family:var(--mono);font-size:.62rem;color:var(--muted);height:14px}
+.ticks span{white-space:nowrap}
+.track{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--cw)*7 - 1px),var(--line) calc(var(--cw)*7 - 1px) calc(var(--cw)*7));border-radius:4px;cursor:grab;touch-action:none}
+.track.dragging{cursor:grabbing}
+.seg{position:absolute;top:3px;height:24px;border-radius:4px;color:#fff;font-size:.68rem;font-weight:600;line-height:24px;padding:0 4px;overflow:hidden;white-space:nowrap;text-overflow:clip;border-right:1px solid var(--surface)}
+.seg.uz{background:var(--uz)}.seg.jp{background:var(--jp)}.seg.tr{background:var(--tr)}.seg.tv{background:var(--tv)}.seg.kr{background:var(--kr)}.seg.hk{background:var(--hk)}
+.readout{font-size:.9rem;color:var(--muted);min-height:1.5em}
+.readout b{color:var(--ink)}
+
+/* planner */
+.planner{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.planner{grid-template-columns:1fr}}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.ctrl label{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
+input[type=date],select{font:inherit;font-size:.95rem;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+button:hover{border-color:var(--ink)}
+button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stays{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stay{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--tv);border-radius:8px;padding:10px 12px}
+.stay.uz{border-left-color:var(--uz)}.stay.jp{border-left-color:var(--jp)}.stay.tr{border-left-color:var(--tr)}.stay.kr{border-left-color:var(--kr)}.stay.hk{border-left-color:var(--hk)}
+.stay.over{outline:2px dashed var(--lapis)}
+.grip{cursor:grab;color:var(--muted);font-size:1.1rem;line-height:1;user-select:none;text-align:center}
+.stay .nm{font-weight:600}
+.stay .dt{font-family:var(--mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.stay .note{font-size:.82rem;color:var(--muted)}
+.tools{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tools button{padding:3px 8px;font-size:.85rem;min-width:30px}
+.nights{font-family:var(--mono);font-variant-numeric:tabular-nums;min-width:4.6ch;text-align:center;font-size:.85rem}
+.fit{font-size:.7rem;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.fit.f3{background:var(--s3);color:#fff}.fit.f2{background:var(--s2);color:var(--ink)}.fit.f1{background:var(--s1);color:var(--ink)}.fit.f0{background:var(--s0);color:var(--ink)}
+.side{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.tot{font-family:var(--mono);font-size:.85rem;font-variant-numeric:tabular-nums;display:grid;gap:2px}
+.warn{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.88rem}
+.warn li{padding-left:12px;border-left:3px solid var(--cinnabar)}
+.warn li.ok{border-left-color:var(--s3)}
+.status{font-size:.8rem;color:var(--muted)}
+
+/* places */
+.country{display:grid;gap:18px}
+.chead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.chead .eyebrow{color:var(--uz)}
+.jpn .chead .eyebrow{color:var(--jp)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{display:grid;grid-template-rows:auto 1fr;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card figure{margin:0;aspect-ratio:3/2;background:var(--sx);overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block;max-width:100%}
+.card .bd{padding:14px 16px 16px;display:grid;gap:10px;align-content:start}
+.card .where{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card ul{margin:0;padding-left:1.1em;display:grid;gap:5px;font-size:.92rem}
+.card .slow,.card .skip{font-size:.86rem;padding:8px 10px;border-radius:6px;background:var(--paper)}
+.card .slow b,.card .skip b{font-weight:600}
+.card .skip{border-left:3px solid var(--saffron)}
+.card .slow{border-left:3px solid var(--s3)}
+.card.noimg{grid-template-rows:1fr}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.mini .card figure{aspect-ratio:16/10}
+.mini .card .bd{gap:6px;font-size:.9rem}
+
+/* paperwork */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tag{font-size:.72rem;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.tag.go{background:var(--s3);color:#fff}.tag.wait{background:var(--s1);color:var(--ink)}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.94rem}
+.check input{margin-top:4px}
+.credits{font-size:.75rem;color:var(--muted);line-height:1.5}
+@media (prefers-reduced-motion:no-preference){.seg{transition:left .15s ease,width .15s ease}}
+
+/* where to stay (HomeExchange) */
+.homesbtn{margin-top:4px;padding:2px 9px;font-size:.76rem;border-radius:99px;color:var(--lapis);border-color:var(--lapis);background:transparent}
+.homesbtn.none{color:var(--muted);border-color:var(--line)}
+#swaps .sub{display:grid;gap:14px;padding-top:12px}
+#swaps h3{font-size:1.3rem}
+#swaps .xnote{font-size:.88rem;color:var(--muted);max-width:80ch}
+#swaps .xfacts{display:flex;flex-wrap:wrap;gap:8px 26px;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+#swaps .xfacts b{color:var(--ink);font-weight:500}
+#swaps .tbl{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+#swaps td,#swaps th{white-space:nowrap;vertical-align:middle;font-variant-numeric:tabular-nums}
+#swaps td.num,#swaps th.num{text-align:right}
+#swaps tr:last-child td{border-bottom:0}
+#swaps tr.xgrp td{background:var(--soft);font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 10px}
+.xbar{display:inline-block;height:8px;border-radius:4px;background:var(--tile);vertical-align:middle;margin-right:6px}
+.xverdict{display:inline-block;font-size:.76rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+.xv-good{background:var(--good);color:#fff;border-color:transparent}
+.xv-thin{background:var(--saffron);color:#fff;border-color:transparent}
+.xv-none{color:var(--muted)}
+button.xlink{background:none;border:0;padding:0;color:var(--lapis);text-decoration:underline;font:inherit}
+.xcalc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.xcalc{grid-template-columns:1fr}}
+.xstops{display:grid;gap:6px}
+.xstop{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.xstop .xn{display:grid}
+.xstop small{color:var(--muted);font-size:.78rem}
+.xseg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.xseg button{border:0;border-radius:0;padding:5px 10px;font-size:.8rem;color:var(--muted)}
+.xseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.xgp{font-family:var(--mono);font-size:.85rem;min-width:72px;text-align:right}
+.xtotal{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:10px}
+.xtotal .big{font-family:var(--display);font-size:2.2rem;line-height:1}
+.xmeter{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;position:relative}
+.xmeter i{position:absolute;inset:0 auto 0 0;background:var(--tile)}
+.xmeter i.over{background:var(--cinnabar)}
+.xtabs{display:flex;flex-wrap:wrap;gap:6px}
+.xtabs button{font-size:.85rem;padding:5px 10px}
+.xtabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.xtabs button small{font-family:var(--mono);opacity:.7;margin-left:4px}
+.xtabs .xsep{width:100%;height:0}
+.xhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
+.xtools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.88rem}
+.xtools label{display:inline-flex;gap:6px;align-items:center}
+.xtools select{font-size:.88rem;padding:5px 8px}
+.xbrowse{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.xbrowse{grid-template-columns:1fr}}
+.xmap{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:8px}
+@media (max-width:860px){.xmap{position:static}}
+.xmap svg{width:100%;height:auto;display:block}
+.xlegend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.75rem;color:var(--muted)}
+.xlegend span{display:inline-flex;align-items:center;gap:5px}
+.xlegend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.xhomes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.xhome{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.xhome.hl{outline:2px solid var(--lapis)}
+.xph{position:relative;aspect-ratio:4/3;background:var(--soft);max-width:100%}
+.xph img{width:100%;height:100%;object-fit:cover;display:block}
+.xscore{position:absolute;left:8px;top:8px;font-family:var(--mono);font-size:.78rem;padding:2px 7px;border-radius:99px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.xscore.hi{background:var(--good);color:#fff;border-color:transparent}
+.xpin{position:absolute;right:8px;top:8px;font-family:var(--mono);font-size:.75rem;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper)}
+.xbody{padding:10px 12px 12px;display:grid;gap:7px;align-content:start}
+.xbody h4{margin:0;font-weight:600;font-size:.95rem;line-height:1.3}
+.xkv{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.xkv b{color:var(--ink);font-weight:500}
+.xwhy{font-size:.84rem;color:var(--muted)}
+.xflags{display:flex;flex-wrap:wrap;gap:5px}
+.xflag{font-size:.72rem;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.xflag.warn{border-color:var(--cinnabar);color:var(--cinnabar)}
+.xflag.ok{border-color:var(--good);color:var(--good)}
+.xacts{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.84rem}
+.xreq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:center}
+.xreq select{font-size:.8rem;padding:4px 6px}
+.xreq input{font:inherit;font-size:.8rem;padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);min-width:0}
+.xhome.st-asked{border-color:var(--saffron)}
+.xhome.st-yes{border-color:var(--good)}
+.xhome.st-no,.xhome.st-gone{opacity:.55}
+.xacc{display:grid;gap:10px}
+.xgrp-h{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}
+.xcity{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.xcity[open]{border-color:var(--ink)}
+.xcity>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 14px}
+.xcity>summary::-webkit-details-marker{display:none}
+.xcity>summary .xcn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.xcity>summary .xcn b{font-family:var(--display);font-size:1.2rem}
+.xcity>summary .xcn .xcc{font-family:var(--mono);font-size:.7rem;padding:1px 7px;border-radius:99px;border:1px solid currentColor}
+.xcc.uz{color:var(--uz)}.xcc.jp{color:var(--jp)}.xcc.kr{color:var(--kr)}.xcc.hk{color:var(--hk)}
+.hkg .chead .eyebrow{color:var(--hk)}
+.aside-jp{border:1px dashed var(--line);border-radius:12px;padding:6px 16px;margin-block:24px}.aside-jp>summary{cursor:pointer;padding:10px 0;font-weight:600}
+.xcity>summary .xplan{font-size:.8rem;color:var(--lapis)}
+.xcity>summary .xcm{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--mono);font-size:.74rem;color:var(--muted);grid-column:1/-1}
+.xcity>summary .xcm b{color:var(--ink);font-weight:500}
+.xcity>summary .xchev{font-size:1rem;color:var(--muted);transition:transform .15s}
+.xcity[open]>summary .xchev{transform:rotate(90deg)}
+.xcbody{padding:0 14px 14px;display:grid;gap:12px}
+.xmini-list{display:grid;gap:8px}
+.xmini{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.xmini.hl{outline:2px solid var(--lapis)}
+.xmini.st-asked{border-color:var(--saffron)}.xmini.st-yes{border-color:var(--good)}.xmini.st-no,.xmini.st-gone{opacity:.55}
+.xmini .xph{aspect-ratio:auto;height:100%;min-height:96px}
+.xmini .xscore{left:5px;top:5px;font-size:.68rem;padding:1px 5px}
+.xmini .xpin{right:5px;top:auto;bottom:5px;width:20px;height:20px;font-size:.68rem}
+.xmini .xbody{padding:8px 10px 9px 0;gap:5px}
+.xmini h4{font-size:.88rem}
+.xmore{justify-self:start;font-size:.82rem}
+@media (max-width:480px){.xmini{grid-template-columns:84px minmax(0,1fr)}}
+.xempty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:22px;display:grid;gap:8px}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">Spring 2027 · Andrés &amp; Mamá · slow travel</p>
+  <h1>Hong Kong, Korea &amp; the Silk Road</h1>
+  <p class="lede">Three ways to do it, mixing Hong Kong, South Korea and Uzbekistan, with four or five nights in each base so there is time to rest and to work. Pick a plan to load it into the <a href="#plan">plan organiser</a>; every date can then be moved, and the <a href="#swaps">HomeExchange homes</a> for each stop follow it.</p>
+  <div class="plans" id="plans" role="group" aria-label="Choose a plan"></div>
+  <div class="why">
+    <div><b>The weather fits</b><p>Hong Kong is pleasant until early April (highs 22–25°C) before the heat and heavy rain. Korea is 18–24°C through April, and Uzbekistan is at its best from late March to April, at 17–24°C.</p></div>
+    <div><b>The paperwork is easy</b><p>No visa for Hong Kong (90 days for Colombians) or Korea, and Mamá (over 65) needs no K-ETA. Uzbekistan is a cheap online e-visa for both of you. Japan is set aside for now: both embassies answered that it does not work for Andrés this time.</p></div>
+    <div><b>Very far from home</b><p>Harbour ferries and incense-filled temples, hanok villages and Silla tombs, then tiled madrasas and bazaars. None of it has anything in common with the tropics.</p></div>
+    <div><b>Not the usual circuit</b><p>Tai O's stilt houses instead of the malls, Gyeongju and Jeonju instead of only Seoul, and Bukhara's quiet back lanes after the sights.</p></div>
+  </div>
+</header>
+
+<section id="calendar" aria-labelledby="cal-h">
+  <div class="col">
+    <p class="eyebrow">Weather &amp; crowds, day by day</p>
+    <h2 id="cal-h">When each place is at its best</h2>
+    <p>Each row is one place, from 1 March to 31 May 2027. The colour combines the climate normals with holidays and crowds. The top bar is your plan: drag it left or right to move the whole trip, and the black underline shows the nights you would spend in each city. Tap any day for the reason.</p>
+  </div>
+  <div class="legend">
+    <span><i class="sw c3"></i>Best</span><span><i class="sw c2"></i>Good</span><span><i class="sw c1"></i>So-so (cold, wet or crowded)</span><span><i class="sw c0"></i>Avoid (too hot, too cold or holiday rush)</span>
+  </div>
+  <div class="calbox" id="calbox"><div class="cal" id="cal"></div></div>
+  <p class="readout" id="readout" aria-live="polite">Tap a day to see why it has that colour.</p>
+</section>
+
+<section id="plan" aria-labelledby="plan-h">
+  <div class="col">
+    <p class="eyebrow">Plan organiser</p>
+    <h2 id="plan-h">Move the stays around</h2>
+    <p>Drag the stays to reorder them, or use the arrows. Change the nights with − and +. The dates, the calendar and the weather check update as you go.</p>
+  </div>
+  <div class="planner">
+    <div style="display:grid;gap:14px">
+      <div class="ctrl">
+        <label for="start">Mamá lands in Istanbul<input type="date" id="start" min="2027-03-01" max="2027-05-31"></label>
+        <label for="pool">Add a stay<select id="pool"></select></label>
+        <button id="add" type="button">Add</button>
+        <button id="reset" type="button">Back to suggested plan</button>
+      </div>
+      <ol class="stays" id="stays"></ol>
+    </div>
+    <aside class="side" aria-label="Plan summary">
+      <div class="tot" id="tot"></div>
+      <ul class="warn" id="warn"></ul>
+      <p class="status" id="status">Changes save on this device.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="swaps" aria-labelledby="sw-h">
+  <div class="col">
+    <p class="eyebrow">Where to stay · HomeExchange, searched 7 Dec 2026 for 2 guests</p>
+    <h2 id="sw-h">Homes to ask for</h2>
+    <p>Every HomeExchange home near each stop, scored against the kind of place you like. Use it to choose who to write to, mark what each host answers, and see how many GuestPoints the plan above needs.</p>
+  </div>
+  <div class="xfacts" id="sw-facts"></div>
+
+  <div class="sub">
+    <h3>Points for this plan</h3>
+    <p class="xnote">The nights come from the plan organiser above, so change them there. Choose swap or paid for each place. Swap nights are priced at that city's median GuestPoints.</p>
+    <div class="xcalc">
+      <div class="xstops" id="sw-stops"></div>
+      <div class="xtotal" id="sw-total"></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="xhead"><h3 id="sw-homes-h">Homes, city by city</h3><span class="status" id="sw-tstatus">Request notes save on this device.</span></div>
+    <div class="xhead">
+      <div class="xnote">Tap a city to open its homes. Cities in the plan you have loaded come first, in route order. The filters apply to every city.</div>
+      <div class="xtools">
+        <label for="sw-sort">Sort <select id="sw-sort"><option value="match">Best match</option><option value="km">Closest to centre</option><option value="gp">Fewest points</option><option value="station">Closest station</option></select></label>
+        <label><input type="checkbox" id="sw-rooms"> Whole homes only</label>
+        <label><input type="checkbox" id="sw-mom"> Hide homes flagged for stairs or loft beds</label>
+        <label><input type="checkbox" id="sw-no"> Hide declined</label>
+      </div>
+    </div>
+    <div class="xacc" id="sw-acc"></div>
+  </div>
+
+  <div class="sub">
+    <h3>How many homes each stop has</h3>
+    <p class="xnote">"Usable" means room for two, within a short ride of the centre, no listing that says it is closed, and a minimum stay of 10 nights or less. The odds are a rough estimate of getting at least one yes if you write to the 10 best-placed hosts. They assume about 12% of hosts accept when their calendar is not marked open and 30% when it is, scaled by how often each host answers. Use them to compare cities, not as a promise.</p>
+    <div class="tbl"><table id="sw-supply"><thead><tr><th>Stop</th><th>Dates searched</th><th class="num">Listed</th><th class="num">Usable</th><th class="num">Calendar open</th><th class="num">Median GP / night</th><th>Odds, 10 requests</th><th>What to do</th></tr></thead><tbody></tbody></table></div>
+    <p class="xnote">The match score comes from the photos of the 13 homes you stayed in through HomeExchange, your Istanbul flat and your 32 favourites. They share lots of daylight, pale walls and wood, a view from height, plants and books, and old-building character. Each candidate was scored 0–10 from its first four photos; some low scores reflect poor photos more than poor homes. Stairs and lifts rarely show, so ask every host about the floor and the lift. Station and café counts come from OpenStreetMap; a café count is a hint, not a list of specialty coffee.</p>
+  </div>
+</section>
+
+<section id="uzbekistan" class="country" aria-labelledby="uz-h">
+  <div class="chead"><p class="eyebrow">Uzbekistan · about 2 weeks · UTC+5 (2 h ahead of Turkey)</p></div>
+  <div class="col"><h2 id="uz-h">The Silk Road cities</h2>
+  <p>Samarkand and Bukhara, five nights each, linked by the fast Afrosiyob train (about 1½ h). Bukhara's old town is flat and partly shaded by 16th-century trading domes, which is easy for Mamá. Khiva is a third base if you have time, and the Tashkent–Khiva fast train has run since May 2026.</p></div>
+  <div class="cards">
+    <article class="card"><figure><img src="img/shahizinda.jpg" alt="Blue-tiled mausoleums lining a narrow lane at Shah-i-Zinda, Samarkand" loading="lazy"></figure>
+      <div class="bd"><p class="where">Samarkand</p><h3>Shah-i-Zinda</h3>
+      <p>A lane of tiled tombs built between the 11th and 15th centuries. It is still a pilgrimage site, so most visitors are Uzbek families saying prayers, not tour groups.</p>
+      <ul><li>The name means "the Living King". It refers to Qusam ibn Abbas, a cousin of the Prophet, who according to legend never died.</li>
+      <li>The steps at the entrance are known as the stairway of the dead. Pilgrims count them going up and coming down, and a different count is said to be a bad sign.</li></ul>
+      <p class="slow"><b>Slow version:</b> arrive at 8 am in soft light, and walk up the lane after the entrance steps.</p></div></article>
+    <article class="card"><figure><img src="img/registan.jpg" alt="The three madrasas of the Registan square in Samarkand" loading="lazy"></figure>
+      <div class="bd"><p class="where">Samarkand</p><h3>Registan</h3>
+      <p>Three madrasas around one square, built over 240 years.</p>
+      <ul><li>The portal of the Sher-Dor madrasa (1636) shows tigers chasing deer under suns with human faces. Figures like these are rare in Islamic architecture.</li>
+      <li>The Ulugh Beg madrasa (1420) taught astronomy and mathematics alongside theology.</li></ul>
+      <p class="skip"><b>Skip:</b> the midday crowd and the photo touts. Sit on the benches at dusk when the lights come on.</p></div></article>
+    <article class="card"><figure><img src="img/gurEamir.jpg" alt="Ribbed turquoise dome of the Gur-e-Amir mausoleum" loading="lazy"></figure>
+      <div class="bd"><p class="where">Samarkand</p><h3>Gur-e-Amir and the observatory</h3>
+      <p>Timur's family tomb. Its ribbed dome is often cited as a model for the Mughal tombs of India.</p>
+      <ul><li>Soviet scientists opened Timur's tomb on 19–20 June 1941, and Germany invaded the USSR two days later. Locals still tell the story of the curse.</li>
+      <li>Timur's grandson, Ulugh Beg, built an observatory nearby. His team measured the length of the year to within about a minute.</li>
+      <li>At the Konigil workshop outside town, Samarkand paper is still made by hand from mulberry bark.</li></ul></div></article>
+    <article class="card"><figure><img src="img/poikalyan.jpg" alt="The Kalyan minaret and mosque in Bukhara" loading="lazy"></figure>
+      <div class="bd"><p class="where">Bukhara</p><h3>Po-i-Kalyan</h3>
+      <p>The Kalyan minaret, about 46 m tall and built in 1127, has stood over the city for 900 years.</p>
+      <ul><li>According to legend, Genghis Khan spared it in 1220 after bowing to pick up his hat at its foot. Almost everything else in the city burned.</li>
+      <li>Lyabi-Hauz, a pool built in 1620, is shaded by mulberry trees, and older men play backgammon beside it.</li></ul>
+      <p class="slow"><b>Slow version:</b> tea at Lyabi-Hauz every evening, and a different covered bazaar each morning.</p></div></article>
+    <article class="card"><figure><img src="img/chorminor.jpg" alt="Chor Minor, a small building with four turquoise-domed towers" loading="lazy"></figure>
+      <div class="bd"><p class="where">Bukhara</p><h3>Chor Minor</h3>
+      <p>A merchant built this gatehouse in 1807 for a madrasa that no longer exists. Each of its four towers is decorated differently.</p>
+      <ul><li>It stands in an ordinary residential lane, ten minutes from the main sights, and is often almost empty.</li>
+      <li>Further out is Sitorai Mohi-Hosa, the last emir's summer palace, built in the early 1900s. It mixes Russian and Bukharan styles.</li></ul></div></article>
+    <article class="card"><figure><img src="img/suzani.jpg" alt="An embroidered suzani textile with large red medallions" loading="lazy"></figure>
+      <div class="bd"><p class="where">Around Samarkand &amp; Bukhara</p><h3>Suzani and Gijduvan ceramics</h3>
+      <p>Suzani are large embroidered panels that families made for a bride's dowry. Many towns have their own pattern.</p>
+      <ul><li>The Sunday bazaar in Urgut, an hour from Samarkand, is where local people still buy and trade old suzani.</li>
+      <li>Gijduvan, 45 km from Bukhara, is known for brown, yellow and green glazed pottery. Family workshops there have passed the craft down for generations, and some serve lunch at home.</li></ul>
+      <p class="slow"><b>Mamá-friendly:</b> one craft visit by car per base is a full and restful day.</p></div></article>
+    <article class="card"><figure><img src="img/chorsu.jpg" alt="Interior of the domed Chorsu bazaar in Tashkent" loading="lazy"></figure>
+      <div class="bd"><p class="where">Tashkent</p><h3>Chorsu and the old city</h3>
+      <p>Two easy days on arrival.</p>
+      <ul><li>The Khast Imam library holds the Uthman Qur'an, one of the oldest surviving copies of the Qur'an.</li>
+      <li>Under the turquoise dome of Chorsu bazaar, sellers hand out tastes of dried fruit, nuts and spices.</li>
+      <li>Tashkent metro stations are decorated like small palaces, and photos have been allowed since 2018.</li></ul></div></article>
+    <article class="card"><figure><img src="img/itchankala.jpg" alt="Madrasa and minaret inside the walls of Itchan Kala, Khiva" loading="lazy"></figure>
+      <div class="bd"><p class="where">Khiva · optional third base</p><h3>Itchan Kala</h3>
+      <p>The walled inner town became Uzbekistan's first UNESCO site in 1990. Families still live inside the walls.</p>
+      <ul><li>The Juma mosque has more than 200 carved wooden columns, and some are about a thousand years old.</li>
+      <li>Desert heat arrives early here, so Khiva only works before about 10 May.</li></ul></div></article>
+  </div>
+</section>
+
+<section id="hongkong" class="country hkg" aria-labelledby="hk-h">
+  <div class="chead"><p class="eyebrow">Hong Kong · about 5–6 days · UTC+8 (5 h ahead of Turkey)</p></div>
+  <div class="col"><h2 id="hk-h">Old Hong Kong, by ferry and tram</h2>
+  <p>Go early in the trip: late March to early April is the last mild stretch (highs 22–25°C) before the heat and the April rains. Colombians need no visa for up to 90 days. Trams, ferries and the MTR make it one of the easiest cities in Asia for Mamá.</p></div>
+  <div class="cards">
+    <article class="card"><div class="bd"><p class="where">Victoria Harbour</p><h3>Star Ferry and the trams</h3><p>The Star Ferry has crossed the harbour since 1888 and costs about a dollar. The double-decker "ding ding" trams along Hong Kong Island are the slow way to see the city from a front seat upstairs.</p></div></article>
+    <article class="card"><div class="bd"><p class="where">Sheung Wan</p><h3>Man Mo Temple</h3><p>A temple from 1847, dark with hanging incense coils, in a quarter of dried-seafood and herbal shops. Pair it with dim sum in an old-style teahouse.</p></div></article>
+    <article class="card"><div class="bd"><p class="where">Lantau Island</p><h3>Tai O and the Big Buddha</h3><p>A fishing village of houses on stilts, and the Tian Tan Buddha reached by the Ngong Ping cable car. A full day, with sitting time on the cable car and the boat.</p></div></article>
+    <article class="card"><div class="bd"><p class="where">New Territories · or Macau</p><h3>Walled villages, or a day in Macau</h3><p>The Ping Shan heritage trail passes clan halls and a walled village of the Tang family. Or take the ferry to Macau for its Portuguese old town; check Macau's own entry rule for Colombians first.</p></div></article>
+  </div>
+</section>
+
+
+
+<section id="others" aria-labelledby="ot-h">
+  <div class="col"><p class="eyebrow">Also strong · other places we looked at</p>
+  <h2 id="ot-h">Other options with real depth</h2></div>
+  <div class="mini cards">
+    <article class="card"><figure><img src="img/hahoe.jpg" alt="Thatched and tiled houses in Hahoe village" loading="lazy"></figure>
+      <div class="bd"><p class="where">South Korea · visa-free</p><h3>Hahoe, Andong</h3><p>The Ryu family has lived in this village for about 600 years, and it became a UNESCO site in 2010. Mask-dance performances are held in season. Best 14 April – 2 May.</p></div></article>
+    <article class="card"><figure><img src="img/pingyao.jpg" alt="The market tower over Pingyao's old street" loading="lazy"></figure>
+      <div class="bd"><p class="where">China · visa needed</p><h3>Pingyao</h3><p>Pingyao's Ming-dynasty walls are complete, about 6 km around. Rishengchang, China's first bank for money transfers (1823), still stands. Best 11–28 April, avoiding Qingming and 1–8 May.</p></div></article>
+    <article class="card"><figure><img src="img/longmen.jpg" alt="Giant Buddha carved into the rock at Longmen Grottoes" loading="lazy"></figure>
+      <div class="bd"><p class="where">China · Luoyang</p><h3>Longmen Grottoes</h3><p>About 100,000 Buddhist statues were carved into these river cliffs between the 5th and 8th centuries. The tallest, the Vairocana Buddha, is about 17 m.</p></div></article>
+    <article class="card"><figure><img src="img/taktsang.jpg" alt="Paro Taktsang monastery on a cliff" loading="lazy"></figure>
+      <div class="bd"><p class="where">Bhutan · e-visa + $100 per person per night · too expensive for now</p><h3>Paro Taktsang</h3><p>The monastery clings to a cliff 900 m above the valley. The halfway café has the classic view and is a realistic goal for Mamá.</p></div></article>
+  </div>
+</section>
+
+<section id="flights" aria-labelledby="fl-h">
+  <div class="col"><p class="eyebrow">Flights · prices found 8 December 2026</p>
+  <h2 id="fl-h">What the flights cost</h2>
+  <p>One-way fares per person in euros, without checked bags, mostly from Google Flights. Prices change daily; treat them as a guide. Every price found is kept in the trip folder, so a new plan can be costed without searching again. Plan start dates were moved to the cheapest days: A two days earlier, B one day later, C three days later.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Plan and dates</th><th>Mamá</th><th>Andrés</th><th>Both</th></tr></thead>
+    <tbody>
+      <tr><td><b>A · Hong Kong + Korea</b><br>24 Mar → 20 Apr</td><td>Bogotá → Istanbul (Turkish) 690<br>Istanbul → Hong Kong 391<br>Hong Kong → Busan 150<br>Seoul → Rome nonstop 559, 2–3 days in Rome<br>Rome → Istanbul → Bogotá (Turkish, bag included) 632<br><b>≈ €2,420</b></td><td>Istanbul → Hong Kong 391<br>Hong Kong → Busan 150<br>Seoul → Istanbul 322 (20 Apr; 457 on 22 Apr)<br><b>≈ €865</b></td><td><b>≈ €3,285</b></td></tr>
+      <tr><td><b>B · Hong Kong + Korea + Uzbekistan</b><br>25 Mar → 1 May</td><td>Bogotá → Istanbul (Turkish) 690<br>Istanbul → Hong Kong ≈ 400<br>Hong Kong → Busan ≈ 150<br>Seoul → Tashkent 415<br>Khiva → Tashkent train ≈ 57<br>Tashkent → Milan nonstop (Qanot Sharq) 291, 2–3 days in Milan<br>Milan → Istanbul → Bogotá (Turkish, bag included) 627<br><b>≈ €2,630</b></td><td>Istanbul → Hong Kong ≈ 400<br>Hong Kong → Busan ≈ 150<br>Seoul → Tashkent 415<br>Khiva → Tashkent train ≈ 57<br>Tashkent → Istanbul 148 (Saturday 1 May; 270 on 30 Apr)<br><b>≈ €1,170</b></td><td><b>≈ €3,800</b></td></tr>
+      <tr><td><b>C · Uzbekistan + Korea</b><br>27 Mar → 4 May</td><td>Bogotá → Istanbul (Turkish) 690<br>Istanbul → Tashkent 210<br>Khiva → Tashkent train ≈ 57<br>Tashkent → Seoul 341<br>Seoul → Rome nonstop ≈ 507, 2–3 days in Rome<br>Rome → Istanbul → Bogotá (Turkish, bag included) 632<br><b>≈ €2,435</b></td><td>Istanbul → Tashkent 210<br>Khiva → Tashkent train ≈ 57<br>Tashkent → Seoul 341<br>Seoul → Istanbul 336 (4 May; 553 on 1 May)<br><b>≈ €945</b></td><td><b>≈ €3,380</b></td></tr>
+      <tr><td>Mamá going<br><small>Bogotá → Istanbul</small></td><td colspan="3"><b>Option 1 (in the totals), €690:</b> Turkish Airlines ticket Bogotá → Istanbul → Belgrade, and she stays in Istanbul (hidden city). Leaves Bogotá 15:15, short stop in Panama (about 1½ h, same flight number), lands in Istanbul 15:30 the next day. Cheapest days: 22, 23, 25, 26 or 28 March (turkishairlines.com, 9 Dec 2026: COP 2,816,616). Cabin bag only, or ask in Bogotá for the bag to Istanbul only: the onward flight leaves under 24 h later, so the bag is normally sent on.<br><b>Option 2, one flight a day, €775:</b> Bogotá → Madrid nonstop (Avianca, Iberia or Air Europa, about 10 h, €646), 2–3 days in Madrid, then Madrid → Istanbul nonstop (about 4½ h, about €130 around 22 March). Normal tickets, normal bags. Plus the nights in Madrid.</td></tr>
+<tr><td>Mamá coming home<br><small>Asia → Istanbul → Bogotá</small></td><td colspan="3"><b>Option 1 (in the totals): straight from Asia to Italy, then Turkish Airlines home, bag included.</b> Mamá flies from the last city nonstop to Italy (Seoul → Rome €507–559; Tashkent → Milan €291 with Qanot Sharq), spends 2–3 days there, then takes Turkish Airlines Rome or Milan → Istanbul → Bogotá: about 10 h stop in Istanbul (Andrés can meet her at the airport), then the nonstop to Bogotá. €567–579 on Google (2 May), €619–650 on Kiwi with a 23 kg checked bag included. Other Italian cities are the same price: Bologna, Turin, Venice, Naples. Turkish from Madrid is €892 and from Frankfurt €1,122, so Italy is the place to start.<br><b>Option 2, cheaper but Avianca and no bag, about €1,020 from Seoul or €850 from Tashkent:</b> with Andrés back to Istanbul, rest at home, Istanbul → Madrid nonstop (€98–138), 2–3 days, then Madrid → Bogotá nonstop with Avianca, Iberia or Air Europa (€572–588, carry-on only; a checked bag costs extra, price not yet known).<br><b>Option 3, one day, about €555:</b> Istanbul → Amsterdam → Bogotá with KLM (stop about 1½ h, about 16 h in all).<br><b>Most comfortable, about €1,220–1,290:</b> Turkish Airlines nonstop Istanbul → Bogotá (9:55 → 15:20, about 13 h; Wed, Fri, Sun).<br><small>Straight from Asia to Bogotá (Air Canada, LOT + Avianca) is 24–48 h with 2 changes and needs a US or Canadian visa to change planes there: not suggested.</small></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<details class="aside-jp" id="japan-aside"><summary>Japan, set aside for a future trip (the embassies in Ankara and Bogotá said it does not work for Andrés this time). Everything we found is kept here.</summary>
+<section id="japan" class="country jpn" aria-labelledby="jp-h">
+  <div class="chead"><p class="eyebrow">Japan · set aside for a future trip</p></div>
+  <div class="col"><h2 id="jp-h">Old Japan, away from the crowds</h2>
+  <p>Four bases instead of the usual eight. Send luggage ahead between hotels with a delivery service called takkyubin, so you and Mamá travel with only a day bag. Leave Japan by 28 April, before Golden Week fills every train and hotel.</p></div>
+  <div class="cards">
+    <article class="card"><figure><img src="img/yanaka.jpg" alt="A quiet old street in Yanaka, Tokyo" loading="lazy"></figure>
+      <div class="bd"><p class="where">Tokyo · 2 nights to recover from the flight</p><h3>Yanaka</h3>
+      <p>Yanaka survived both the 1923 earthquake and the wartime bombing, so it keeps the low wooden houses, temples and small shops of old Tokyo.</p>
+      <ul><li>Nezu Shrine's azalea festival runs from mid-April to early May.</li></ul>
+      <p class="skip"><b>Skip:</b> Shibuya and Shinjuku as a base. Yanaka and Ueno are quieter, and Narita trains arrive at Nippori station next door.</p></div></article>
+    <article class="card"><figure><img src="img/takayamafest.jpg" alt="An ornate festival float in Takayama" loading="lazy"></figure>
+      <div class="bd"><p class="where">Takayama · 5 nights</p><h3>The spring festival, 14–15 April 2027</h3>
+      <p>This festival has fixed dates every year. Twelve carved and lacquered floats parade through the old merchant district, and three of them carry wooden puppets worked by strings.</p>
+      <ul><li>On the night of 14 April each float carries about 100 lit lanterns.</li>
+      <li>Takayama Jinya is the only surviving government office from the Edo period.</li>
+      <li>Morning markets run every day along the river.</li></ul>
+      <p class="skip"><b>Book now:</b> rooms for the festival nights sell out about six months ahead.</p></div></article>
+    <article class="card"><figure><img src="img/hidafurukawa.jpg" alt="White storehouses along a canal in Hida-Furukawa" loading="lazy"></figure>
+      <div class="bd"><p class="where">Day trip from Takayama</p><h3>Hida-Furukawa</h3>
+      <p>Fifteen minutes by train from Takayama. Carp swim in the canals along white-walled storehouses, and there are hardly any tour buses.</p>
+      <ul><li>Its own festival, on 19–20 April, starts with a midnight drum procession on the 19th.</li></ul>
+      <p class="skip"><b>Skip:</b> the Shirakawa-go bus tours, which are some of the most crowded day trips in Japan. Furukawa is the quiet version.</p></div></article>
+    <article class="card noimg">
+      <div class="bd"><p class="where">Kanazawa · 5 nights</p><h3>Kanazawa</h3>
+      <p>Kanazawa escaped bombing in the Second World War, so its teahouse district, samurai lanes and canals are original.</p>
+      <ul><li>The city produces about 99% of Japan's gold leaf, and some workshops let you try applying it.</li>
+      <li>The D.T. Suzuki Museum is built around a still "water mirror" garden. It is one of the calmest places in Japan.</li>
+      <li>Omicho market has had fish and vegetable stalls for about 300 years.</li>
+      <li>Kenroku-en garden opens early in the morning, before the tour groups arrive. Check the season's hours.</li></ul>
+      <p class="slow"><b>Slow version:</b> the Higashi Chaya teahouse district at 8 am, tea in a tatami room and a rest at the hotel in the afternoon.</p></div></article>
+    <article class="card"><figure><img src="img/horyuji.jpg" alt="Five-storey pagoda and hall at Horyu-ji temple" loading="lazy"></figure>
+      <div class="bd"><p class="where">Nara · 5–6 nights</p><h3>Horyu-ji</h3>
+      <p>These are the oldest surviving wooden buildings in the world, from about the 7th century, and Japan's first UNESCO site (1993). Few people visit compared with Kyoto.</p>
+      <ul><li>It is about 15 minutes by train and bus from central Nara.</li></ul>
+      <p class="slow"><b>Why Nara as the base:</b> it is calmer and cheaper than Kyoto, and Kyoto is 35–45 minutes away by train for day trips.</p></div></article>
+    <article class="card"><figure><img src="img/naramachi.jpg" alt="The Great Buddha Hall of Todai-ji in Nara" loading="lazy"></figure>
+      <div class="bd"><p class="where">Nara</p><h3>Todai-ji and Naramachi</h3>
+      <p>The Great Buddha Hall is one of the largest wooden buildings in the world. The bronze Buddha inside is 15 m tall.</p>
+      <ul><li>One pillar has a hole the size of the Buddha's nostril, and anyone who squeezes through is said to gain enlightenment.</li>
+      <li>Naramachi has lanes of old merchant townhouses, small museums and quiet cafés.</li></ul>
+      <p class="skip"><b>Skip:</b> buying deer crackers in the crowd. The park is calmer early in the morning and on the east side near Kasuga Taisha, a shrine with 3,000 lanterns.</p></div></article>
+    <article class="card"><figure><img src="img/byodoin.jpg" alt="The Phoenix Hall of Byodo-in reflected in its pond" loading="lazy"></figure>
+      <div class="bd"><p class="where">Uji · day trip from Nara</p><h3>Byodo-in and Uji tea</h3>
+      <p>The Phoenix Hall, built in 1053, is the building on Japan's 10-yen coin.</p>
+      <ul><li>Uji has grown green tea for centuries. At the city's Taiho-an tea house you can watch a tea ceremony for a small fee.</li></ul></div></article>
+    <article class="card"><figure><img src="img/okunoin.jpg" alt="Moss-covered gravestones under cedars at Okunoin, Koyasan" loading="lazy"></figure>
+      <div class="bd"><p class="where">Koyasan · optional, 1 night</p><h3>A night in a mountain temple</h3>
+      <p>A mountain town of monasteries, and about 50 of them take overnight guests.</p>
+      <ul><li>The Okunoin cemetery has more than 200,000 graves under thousand-year-old cedars.</li>
+      <li>Monks bring meals twice a day to Kobo Daishi, the founder of the monastery, who is believed to have been in meditation since 835.</li></ul>
+      <p class="skip"><b>Mamá note:</b> nights are cold until late April, and the guests sleep on futons, so one night is enough. The last stretch up is by cable car.</p></div></article>
+  </div>
+</section>
+</details>
+
+<section id="papers" aria-labelledby="pp-h">
+  <div class="col"><p class="eyebrow">Paperwork &amp; working on the road</p>
+  <h2 id="pp-h">What has to happen first</h2>
+  <p>Many of these rules come from secondary sources, because official pages blocked our research tools. Confirm each one before paying for anything. Notes updated 8 December 2026.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>Andrés (born 1991, in Turkey on tourist status, no ikamet)</th><th>Mamá (born 1954, lives in Colombia)</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Uzbekistan</td><td>Online e-visa, about US$20, 30 days</td><td>Same</td><td><span class="tag go">Easy</span></td></tr>
+      <tr><td>Hong Kong</td><td>No visa: Colombians can stay up to 90 days (Hong Kong Immigration Department list, read directly 8 Dec 2026). Passport valid for at least 6 months is the usual airline check.</td><td>Same</td><td><span class="tag go">Easy</span></td></tr>
+      <tr><td>Japan</td><td>Set aside. On 7 Dec 2026 we asked the embassy in Ankara (copy to Istanbul) and the embassy in Bogotá whether Andrés can apply without a Turkish residence permit. Istanbul replied on 8 Dec: no tourist visa for people without a residence permit; apply in your own country. Bogotá replied on 7 Dec: you must be in Colombia when you apply (13 working days). So Japan would need about 3 weeks in Colombia first. Kept on the page, folded away, for a future trip.</td><td>Paper visa in Bogotá (not needed now).</td><td><span class="tag wait">Set aside</span></td></tr>
+      <tr><td>South Korea</td><td>No visa for up to 90 days (1981 agreement). K-ETA most likely not needed until 31 Dec 2027, but no official 2027 page names Colombia. To be sure: scan the passport on k-eta.go.kr 4–6 weeks before (an "exempt" message settles it), or pay ₩10,000 (about US$7) for a K-ETA that lasts 3 years. Without a K-ETA, fill in the free e-Arrival Card in the 3 days before landing.</td><td>No visa, and no K-ETA: travellers 65 and over are exempt whatever their nationality. Only the free e-Arrival Card (e-arrivalcard.go.kr) in the 3 days before landing.</td><td><span class="tag go">Easy</span></td></tr>
+      <tr><td>Flights</td><td>Istanbul → Tashkent (Turkish Airlines)</td><td>Bogotá → Istanbul with Turkish Airlines stops in Panama (TK800/801, leaves 15:10, lands 15:30 the next day). See the Flights section for prices.</td><td><span class="tag wait">Book early in 2027 for the best fares</span></td></tr>
+      <tr><td>Connections</td><td colspan="2">Istanbul → Hong Kong: Turkish Airlines, nonstop, about 10 h. Cheapest (€391): leave Friday 26 March at about 6 pm, land Saturday 27 March in the morning. Dearer (€620–700): leave at 1:45 am, land the same day at about 5 pm. Hong Kong → Busan: HK Express daily, also T'way, about 3½ h. Seoul → Tashkent: Uzbekistan Airways (sold also as Asiana and Korean Air), about 4 days a week in 2026, about 7 h by day. Tashkent and Seoul both fly direct to Istanbul for the way home. There is no direct passenger flight between Hong Kong and Tashkent, so Hong Kong goes before Korea. Check the 2027 schedules before fixing dates.</td><td><span class="tag wait">Check schedule</span></td></tr>
+      <tr><td>Working online</td><td colspan="2">Hong Kong and Korea have excellent Wi-Fi and cheap eSIMs. In Uzbekistan get a local SIM (Ucell or Beeline) as backup, and ask the hotel about Wi-Fi in the room. Plan calls for the morning: Tashkent is 2 h ahead of Turkey, Hong Kong 5 h and Korea 6 h.</td><td><span class="tag go">Plan 2 work days per base</span></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="check" id="check">
+    <li><input type="checkbox" id="ck1"><label for="ck1">Japan emails answered (Ankara/Istanbul and Bogotá, 8 Dec 2026): Japan set aside for this trip</label></li>
+    <li><input type="checkbox" id="ck2"><label for="ck2">Book the Takayama rooms for 11–16 April (festival nights sell out)</label></li>
+    <li><input type="checkbox" id="ck3"><label for="ck3">Check the Uzbekistan Airways Tashkent–Narita days for April 2027</label></li>
+    <li><input type="checkbox" id="ck4"><label for="ck4">Check both passports are valid until at least November 2027</label></li>
+    <li><input type="checkbox" id="ck5"><label for="ck5">Hong Kong: check both passports are valid at least 6 months past the return date</label></li>
+    <li><input type="checkbox" id="ck6"><label for="ck6">Afrosiyob train tickets open about 45 days ahead: set a reminder for mid-February</label></li>
+    <li><input type="checkbox" id="ck7"><label for="ck7">Get travel insurance with medical cover for both. Check the age limit, since Mamá will be 72–73</label></li>
+    <li><input type="checkbox" id="ck8"><label for="ck8">Korea: 4–6 weeks before, scan Andrés's passport on k-eta.go.kr (official site or app only; copycat sites charge 10–20 times more)</label></li>
+    <li><input type="checkbox" id="ck9"><label for="ck9">Korea: fill in the free e-Arrival Card in the 3 days before landing (Mamá always; Andrés if he has no K-ETA)</label></li>
+  </ul>
+</section>
+
+<section aria-label="Photo credits"><p class="credits" id="credits">Photos from Wikimedia Commons: Shah-i-Zinda: Petar Milošević (CC BY-SA 4.0); Registan: Gustavo Jeronimo (CC BY 2.0); Po-i-Kalyan: Cultural Heritage Agency of Uzbekistan (CC BY 4.0); Chor Minor: Petar Milošević (CC BY-SA 4.0); Itchan Kala: Bgag (CC0); Chorsu: Theklan (CC BY-SA 4.0); Gur-e-Amir: Willard84 (CC BY-SA 4.0); Suzani: Unknown artisan. Photo by auctioneer (Public domain); Horyu-ji: 663highland (CC BY-SA 4.0); Takayama festival: Bernard Gagnon (CC BY-SA 3.0); Okunoin: Dokudami (CC BY-SA 4.0); Hida-Furukawa: Asturio Cantabrio (CC BY-SA 4.0); Todai-ji: Wiiii (CC BY-SA 3.0); Byodo-in: Martin Falbisoner (CC BY-SA 4.0); Yanaka: Joe Mabel (CC BY-SA 3.0); Hahoe: Bernard Gagnon (CC0); Pingyao: Zhangzhugang (CC BY-SA 3.0); Taktsang: Nina R from Africa (CC BY 2.0); Longmen: xiquinhosilva (CC BY 2.0). Climate: 1991–2020 normals from national weather services via Wikipedia. Festival dates: organisers and travel listings, December 2026.</p></section>
+</div>
+
+<script src="he/data.js"></script>
+<script>
+(function(){
+const HEK=Object.fromEntries(((window.HE_DATA||{}).cities||[]).map(c=>[c.k,c]));
+const DAY=864e5, Y=2027, R0=Date.UTC(Y,2,1), RN=92;
+const dt=s=>{const [m,d]=s.split('-').map(Number);return Date.UTC(Y,m-1,d)};
+const ix=t=>Math.round((t-R0)/DAY);
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const fmt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const fmtW=t=>new Date(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+
+const ROWS=[
+ {g:'Your route'},
+ {k:'ist',n:'Istanbul',r:[['03-01','03-31',1,'Cool and showery, highs about 12°C'],['04-01','04-30',2,'Tulip season, highs about 17°C'],['05-01','05-31',3,'Highs about 22°C']]},
+ {k:'tas',n:'Tashkent',r:[['03-01','03-14',1,'Cool, highs about 12°C and nights near 0°C'],['03-15','03-24',2,'Mild. Navruz (21 March) brings holiday crowds'],['03-25','04-30',3,'Ideal: highs 18–25°C'],['05-01','05-14',2,'Warm, about 26°C'],['05-15','05-31',1,'Hot: highs 28°C and above']]},
+ {k:'sam',n:'Samarkand',r:[['03-01','03-14',1,'Cool, highs about 12°C and nights near 0°C'],['03-15','03-24',2,'Mild. Navruz (21 March) brings local families out'],['03-25','04-30',3,'Ideal: highs 17–24°C, little rain'],['05-01','05-15',2,'Warm, highs about 26°C'],['05-16','05-31',1,'Hot: highs 28°C and above']]},
+ {k:'bkh',n:'Bukhara',r:[['03-01','03-14',1,'Cool, with windy nights'],['03-15','03-24',2,'Mild. Navruz on 21 March'],['03-25','04-25',3,'Ideal: highs 19–25°C'],['04-26','05-07',2,'Warm: highs 27–29°C'],['05-08','05-31',0,'Too hot: highs above 30°C']]},
+ {k:'khv',n:'Khiva',s:'optional',r:[['03-01','03-20',1,'Cold desert nights'],['03-21','04-04',2,'Fresh, highs about 18°C'],['04-05','04-30',3,'Ideal'],['05-01','05-10',2,'Warm'],['05-11','05-31',0,'Too hot: desert highs above 30°C']]},
+ {k:'hkg',n:'Hong Kong',r:[['03-01','03-14',2,'Mild, about 21°C, often grey and misty'],['03-15','04-08',3,'Highs 22–25°C, before the heavy rain'],['04-09','04-30',2,'Warm and humid, about 26°C; April rain about 150 mm'],['05-01','05-31',0,'Hot and wet: about 29°C and 290 mm of rain']]},
+ {k:'kor',n:'Korea',r:[['03-01','03-31',1,'Cold nights, 1–5°C in Gyeongju'],['04-01','04-13',2,'Blossom crowds'],['04-14','05-02',3,'Highs 18–24°C'],['05-03','05-05',2,"Children's Day holiday"],['05-06','05-12',3,'Highs about 23°C'],['05-13','05-13',2,"Buddha's Birthday: lanterns, and busy"],['05-14','05-31',3,'Highs 22–25°C']]},
+ {g:'Set aside: Japan'},
+ {k:'tyo',n:'Tokyo',r:[['03-01','03-19',1,'Chilly, highs about 13°C'],['03-20','04-07',2,'Cherry blossom: lovely but crowded and expensive'],['04-08','04-28',3,'Mild, 19–21°C. Azaleas at Nezu Shrine'],['04-29','05-05',0,'Golden Week: trains and hotels full'],['05-06','05-31',3,'Highs about 23°C, before the June rains']]},
+ {k:'tky',n:'Takayama',r:[['03-01','03-31',0,'Mountain cold: nights below 0°C'],['04-01','04-10',1,'Cool, highs about 14°C'],['04-11','04-13',2,'Before the festival, and rooms are scarce'],['04-14','04-15',3,'Spring festival: 12 floats and the night parade (14 April)'],['04-16','04-28',3,'Highs about 18°C; the blossom comes late up here'],['04-29','05-05',0,'Golden Week crowds'],['05-06','05-31',3,'Fresh green, highs about 22°C']]},
+ {k:'kzw',n:'Kanazawa',r:[['03-01','03-24',1,'Cold and rainy'],['03-25','04-07',2,'Blossom crowds at Kenroku-en'],['04-08','04-28',3,'Highs about 18°C'],['04-29','05-05',0,'Golden Week'],['05-06','05-31',3,'Highs about 23°C']]},
+ {k:'nar',n:'Nara / Kyoto',r:[['03-01','03-19',1,'Cold nights, about 4°C'],['03-20','04-07',2,'Peak blossom: Kyoto at its most crowded'],['04-08','04-28',3,'Highs about 20°C, and the crowds ease'],['04-29','05-05',0,'Golden Week'],['05-06','05-25',3,'Highs about 25°C'],['05-26','05-31',2,'Getting humid']]},
+ {k:'koy',n:'Koyasan',s:'optional',r:[['03-01','04-10',0,'Mountain cold: temple rooms are chilly'],['04-11','04-28',2,'Cool, with late blossom'],['04-29','05-05',0,'Golden Week'],['05-06','05-31',3,'Fresh, highs about 20°C']]},
+ {g:'Other countries'},
+ {k:'chn',n:'China (north)',r:[['03-01','03-31',1,'Cold and dusty in the north'],['04-01','04-10',1,'Qingming break, 3–5 April'],['04-11','04-28',3,"Xi'an and Beijing at 21–23°C"],['04-29','05-08',0,'Labour Day holiday (1–5 May): trains packed'],['05-09','05-31',2,'Warming to 27–28°C']]},
+ {k:'btn',n:'Bhutan',r:[['03-01','03-17',2,'Cold nights, about 4°C'],['03-18','03-22',3,'Paro festival (dates tentative)'],['03-23','03-31',2,'Cold nights'],['04-01','05-15',3,'Highs 20–24°C'],['05-16','05-31',2,'Showers before the monsoon']]},
+ {k:'cau',n:'Georgia + Armenia',r:[['03-01','04-09',1,'Cold nights; Yerevan near 0°C'],['04-10','04-19',2,'Spring arriving'],['04-20','05-20',3,'Highs 19–25°C'],['05-21','05-31',2,'Wetter, with storms']]},
+ {k:'jor',n:'Jordan',r:[['03-01','03-24',2,'Showery'],['03-25','04-30',3,'Dry, 21–24°C'],['05-01','05-31',1,'Amman 28°C, and the desert is hotter']]},
+ {k:'twn',n:'Taiwan',r:[['03-01','04-02',3,'Taipei about 23°C'],['04-03','04-06',1,'Tomb-Sweeping holiday'],['04-07','04-30',2,'Warm and humid, about 26°C'],['05-01','05-31',0,'Plum rains, 29°C and above']]}
+];
+const SC={};
+ROWS.forEach(r=>{if(!r.k)return;const a=new Array(RN).fill(null);r.r.forEach(([s,e,v,n])=>{for(let i=ix(dt(s));i<=ix(dt(e));i++)if(i>=0&&i<RN)a[i]={v,n}});SC[r.k]=a});
+
+const CAT={
+ ist:{n:'Istanbul',c:'tr',w:'ist',note:'Meet, and Mamá rests after the 16-hour flight'},
+ tas:{n:'Tashkent',c:'uz',w:'tas',note:'Chorsu bazaar, the Khast Imam library, the metro'},
+ sam:{n:'Samarkand',c:'uz',w:'sam',note:'Shah-i-Zinda, Registan, Gur-e-Amir, Urgut on Sunday'},
+ bkh:{n:'Bukhara',c:'uz',w:'bkh',note:'Old town on foot, Chor Minor, a Gijduvan ceramics day'},
+ khv:{n:'Khiva',c:'uz',w:'khv',note:'Walled inner town. Fast train from Bukhara'},
+ fly:{n:'Night flight Tashkent → Tokyo',c:'tv',w:null,note:'Uzbekistan Airways to Narita, about 7½ h'},
+ tyo:{n:'Tokyo (Yanaka)',c:'jp',w:'tyo',note:'Two quiet days to get over the jet lag'},
+ tky:{n:'Takayama',c:'jp',w:'tky',note:'Spring festival 14–15 April, plus Hida-Furukawa'},
+ hfk:{n:'Hida-Furukawa',c:'jp',w:'tky',note:'Festival 19–20 April, drum procession at night'},
+ kzw:{n:'Kanazawa',c:'jp',w:'kzw',note:'Teahouse district, gold leaf, Suzuki Museum'},
+ nar:{n:'Nara',c:'jp',w:'nar',note:'Horyu-ji, Todai-ji, day trips to Uji and Kyoto'},
+ kyo:{n:'Kyoto',c:'jp',w:'nar',note:'The quieter temples in the north and east, early mornings'},
+ koy:{n:'Koyasan',c:'jp',w:'koy',note:'A night in a temple, then the Okunoin cemetery'},
+ krs:{n:'Kurashiki',c:'jp',w:'nar',note:'Canal quarter with old rice warehouses'},
+ osa:{n:'Osaka',c:'jp',w:'nar',note:'A base with more swap homes; Nara is 40 minutes by train'},
+ kam:{n:'Kamakura',c:'jp',w:'tyo',note:'Temples and the sea, an hour from Tokyo'},
+ fhm:{n:'Flight home',c:'tv',w:null,note:'Osaka → Istanbul, then Mamá on to Bogotá'},
+ sel:{n:'Seoul',c:'kr',w:'kor',note:'Palaces, Bukchon hanok lanes, markets, an easy metro'},
+ jnj:{n:'Jeonju',c:'kr',w:'kor',note:'Hanok village and food town; one hanok night with a bed'},
+ gyj:{n:'Gyeongju',c:'kr',w:'kor',note:'Silla tombs, Bulguksa and Seokguram, Yangdong village'},
+ bus:{n:'Busan',c:'kr',w:'kor',note:'Jagalchi market, Gamcheon, the coast and temple by the sea'},
+ fik:{n:'Night flight Istanbul → Tokyo',c:'tv',w:null,note:'Turkish Airlines direct, about 12 h'},
+ fob:{n:'Osaka → Busan',c:'tv',w:null,note:'Overnight ferry from Osaka, or a 1½ h flight'},
+ fts:{n:'Night flight Tashkent → Seoul',c:'tv',w:null,note:'Direct, about 7 h (Uzbekistan Airways, Asiana, Korean Air)'},
+ fhs:{n:'Flight home from Seoul',c:'tv',w:null,note:'Seoul → Istanbul, then Mamá on to Bogotá'},
+ hkg:{n:'Hong Kong',c:'hk',w:'hkg',note:'Star Ferry, Man Mo Temple, Tai O and the Big Buddha'},
+ fih:{n:'Flight Istanbul → Hong Kong',c:'tv',w:null,note:'CHEAPEST, €391 each: leave Istanbul Friday 26 March at about 6 pm, land in Hong Kong Saturday 27 March in the morning (Hong Kong time, 5 h ahead). About 10 h in the air, one night on the plane. DEARER, €620–700: the 1:45 am flight (TK70), which lands the same day at about 5 pm. Both are Turkish Airlines, nonstop. Prices from Google, 8 Dec 2026.'},
+ fhb:{n:'Hong Kong → Busan',c:'tv',w:null,note:'HK Express daily (also T\'way), about 3½ h'},
+ fst:{n:'Flight Seoul → Tashkent',c:'tv',w:null,note:'Uzbekistan Airways HY512, about 4 days a week (2026: Sun, Mon, Tue, Thu), day flight of about 7 h; sleep in Tashkent'},
+ fht:{n:'Flight home from Tashkent',c:'tv',w:null,note:'Tashkent → Istanbul (Turkish Airlines), then Mamá on to Bogotá'}
+};
+const PLANS={
+ A:{t:'Hong Kong + Korea',start:'2027-03-24',mama:'leaves Bogotá Tue 23 Mar, lands in Istanbul Wed 24 Mar; from Seoul to Rome Tue 20 Apr, 2 nights in Rome, back in Bogotá Sat 24 Apr (33 days door to door)',andres:'flies out of Istanbul Fri 26 Mar, back in Istanbul Tue 20 Apr (26 days)',stays:[['ist',2],['fih',1],['hkg',6],['fhb',1],['bus',4],['gyj',4],['jnj',3],['sel',6],['fhs',1]],
+    visa:'No visas at all: Hong Kong 90 days visa-free; Korea no visa, Mamá needs no K-ETA (65+), Andrés most likely not either',why:'The shortest and simplest: Hong Kong while it is still mild, then Korea from the south as the blossom opens.'},
+ B:{t:'Hong Kong + Korea + Uzbekistan',start:'2027-03-25',mama:'leaves Bogotá Wed 24 Mar, lands in Istanbul Thu 25 Mar; from Tashkent to Milan Sat 1 May, 2 nights in Milan, back in Bogotá Wed 5 May (43 days door to door)',andres:'flies out of Istanbul Sat 27 Mar, back in Istanbul Sat 1 May (36 days)',stays:[['ist',2],['fih',1],['hkg',5],['fhb',1],['bus',4],['gyj',4],['sel',4],['fst',1],['tas',1],['sam',5],['bkh',5],['khv',3],['tas',1],['fht',1]],
+    visa:'Hong Kong and Korea visa-free; Uzbekistan e-visa online (about US$20 each)',why:'All three, each at its best: Hong Kong late March, Korea early April, the Silk Road in mid to late April. Every hop is a direct flight.'},
+ C:{t:'Uzbekistan + Korea',start:'2027-03-27',mama:'leaves Bogotá Fri 26 Mar, lands in Istanbul Sat 27 Mar; from Seoul to Rome Tue 4 May, 2 nights in Rome, back in Bogotá Sat 8 May (44 days door to door)',andres:'flies out of Istanbul Mon 29 Mar, back in Istanbul Tue 4 May (37 days)',stays:[['ist',2],['tas',2],['sam',5],['bkh',5],['khv',3],['tas',1],['fts',1],['sel',5],['jnj',3],['gyj',4],['bus',4],['sel',3]],
+    visa:'Uzbekistan e-visa online; Korea: no visa, Mamá needs no K-ETA (65+), Andrés most likely not either',why:'The most swap homes: the Silk Road first, then Korea as the blossom crowds ease.'}
+};
+const DEFAULT={p:'A',...PLANS.A};
+let uid=0;const mk=([k,n])=>({id:'s'+(++uid),k,n});
+let state=fromPlain(DEFAULT);
+
+function fromPlain(p){
+  const s={p:'A',start:DEFAULT.start,stays:[]};
+  if(p&&PLANS[p.p])s.p=p.p;
+  if(p&&typeof p.start==='string'&&/^2027-0[345]-\d\d$/.test(p.start))s.start=p.start;
+  const arr=Array.isArray(p&&p.stays)?p.stays:[];
+  arr.slice(0,30).forEach(x=>{const k=Array.isArray(x)?x[0]:x&&x.k;const n=Array.isArray(x)?x[1]:x&&x.n;
+    if(CAT[k])s.stays.push(mk([k,Math.max(1,Math.min(14,parseInt(n,10)||1))]))});
+  if(s.stays.some(x=>CAT[x.k].c==='jp')){s.stays=[];s.start=(PLANS[s.p]||PLANS.A).start}
+  if(!s.stays.length)(PLANS[s.p]||PLANS.A).stays.forEach(x=>s.stays.push(mk(x)));
+  return s;
+}
+const toPlain=s=>({p:s.p,start:s.start,stays:s.stays.map(x=>[x.k,x.n])});
+
+function layout(s){
+  let t=Date.parse(s.start+'T00:00:00Z');const out=[];
+  s.stays.forEach(x=>{out.push({...x,from:t,to:t+x.n*DAY});t+=x.n*DAY});
+  return {segs:out,end:t};
+}
+function fitOf(seg){
+  const c=CAT[seg.k];if(!c.w)return null;let sum=0,cnt=0;
+  for(let t=seg.from;t<seg.to;t+=DAY){const i=ix(t);const v=i>=0&&i<RN?SC[c.w][i]:null;if(v){sum+=v.v;cnt++}}
+  if(!cnt)return {v:-1,l:'Outside Mar–May'};
+  const a=sum/cnt;return a>=2.6?{v:3,l:'Great weather'}:a>=1.8?{v:2,l:'Good'}:a>=1?{v:1,l:'So-so'}:{v:0,l:'Poor timing'};
+}
+
+/* calendar */
+const cal=document.getElementById('cal'),readout=document.getElementById('readout');
+let trackEl;
+function buildCal(){
+  cal.textContent='';
+  const blank=()=>{const d=document.createElement('div');d.className='lab';return d};
+  cal.appendChild(blank());
+  const mo=document.createElement('div');mo.className='months';
+  [['March',1,31],['April',32,30],['May',62,31]].forEach(([n,s,l])=>{const b=document.createElement('b');b.textContent=n;b.style.gridColumn=s+' / span '+l;mo.appendChild(b)});
+  cal.appendChild(mo);
+  cal.appendChild(blank());
+  const tk=document.createElement('div');tk.className='ticks';
+  for(let i=0;i<RN;i+=7){const sp=document.createElement('span');sp.textContent=new Date(R0+i*DAY).getUTCDate();sp.style.gridColumn=(i+1)+' / span 7';tk.appendChild(sp)}
+  cal.appendChild(tk);
+  const pl=document.createElement('div');pl.className='lab';pl.innerHTML='<b>Your plan</b><br><small>drag to move</small>';cal.appendChild(pl);
+  trackEl=document.createElement('div');trackEl.className='track';trackEl.setAttribute('role','slider');trackEl.setAttribute('tabindex','0');
+  trackEl.setAttribute('aria-label','Trip start date. Use the left and right arrow keys to move the whole trip by one day.');
+  cal.appendChild(trackEl);
+  ROWS.forEach(r=>{
+    if(r.g){const g=document.createElement('div');g.className='grp';g.textContent=r.g;cal.appendChild(g);return}
+    const l=document.createElement('div');l.className='lab';l.textContent=r.n;
+    if(r.s){const sm=document.createElement('small');sm.textContent=' · '+r.s;l.appendChild(sm)}
+    cal.appendChild(l);
+    const c=document.createElement('div');c.className='cells';c.dataset.k=r.k;
+    for(let i=0;i<RN;i++){const e=document.createElement('i');const v=SC[r.k][i];e.className=v?'c'+v.v:'cx';if(i%7===0)e.classList.add('mon');e.dataset.i=i;c.appendChild(e)}
+    cal.appendChild(c);
+  });
+}
+cal.addEventListener('click',e=>{
+  const c=e.target.closest('.cells i');if(!c)return;const k=c.parentNode.dataset.k,i=+c.dataset.i;const v=SC[k][i];
+  const row=ROWS.find(r=>r.k===k);
+  readout.innerHTML='';const b=document.createElement('b');b.textContent=row.n+', '+fmtW(R0+i*DAY)+': ';readout.appendChild(b);
+  readout.appendChild(document.createTextNode(v?v.n:'No data'));
+});
+function paintCal(segs){
+  trackEl.textContent='';
+  cal.querySelectorAll('.cells i.on').forEach(e=>e.classList.remove('on'));
+  segs.forEach(s=>{
+    const c=CAT[s.k];const a=ix(s.from),b=ix(s.to);const L=Math.max(0,a),Rr=Math.min(RN,b);
+    if(Rr>L){const d=document.createElement('div');d.className='seg '+c.c;d.style.left='calc(var(--cw) * '+L+')';d.style.width='calc(var(--cw) * '+(Rr-L)+')';
+      d.textContent=c.n.replace(/ \(.*\)/,'');d.title=c.n+': '+fmt(s.from)+' → '+fmt(s.to)+' ('+s.n+' nights)';trackEl.appendChild(d)}
+    if(c.w){const row=cal.querySelector('.cells[data-k="'+c.w+'"]');if(row)for(let i=L;i<Rr;i++)row.children[i].classList.add('on')}
+  });
+  trackEl.setAttribute('aria-valuetext','Trip starts '+fmt(Date.parse(state.start+'T00:00:00Z')));
+}
+
+/* drag the whole plan along the calendar */
+let drag=null;
+function cw(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cw'))||11}
+function shiftStart(base,days){
+  let t=Date.parse(base+'T00:00:00Z')+days*DAY;t=Math.max(R0,Math.min(R0+(RN-1)*DAY,t));return iso(t);
+}
+function onDown(e){drag={x:e.clientX,base:state.start};trackEl.setPointerCapture(e.pointerId);trackEl.classList.add('dragging')}
+function onMove(e){if(!drag)return;const d=Math.round((e.clientX-drag.x)/cw());const ns=shiftStart(drag.base,d);if(ns!==state.start){state.start=ns;render(false)}}
+function onUp(){if(!drag)return;const changed=drag.base!==state.start;drag=null;trackEl.classList.remove('dragging');if(changed)save()}
+
+/* planner list */
+const list=document.getElementById('stays'),startIn=document.getElementById('start'),pool=document.getElementById('pool');
+Object.entries(CAT).forEach(([k,c])=>{const o=document.createElement('option');o.value=k;o.textContent=c.n;pool.appendChild(o)});
+pool.value='khv';
+let dragId=null;
+function renderList(segs){
+  list.textContent='';
+  segs.forEach((s,idx)=>{
+    const c=CAT[s.k];const li=document.createElement('li');li.className='stay '+c.c;li.draggable=true;li.dataset.id=s.id;
+    const g=document.createElement('span');g.className='grip';g.textContent='⋮⋮';g.setAttribute('aria-hidden','true');
+    const mid=document.createElement('div');
+    const nm=document.createElement('div');nm.className='nm';nm.textContent=c.n;
+    const d=document.createElement('div');d.className='dt';d.textContent=fmtW(s.from)+' → '+fmtW(s.to);
+    const note=document.createElement('div');note.className='note';note.textContent=c.note;
+    mid.append(nm,d,note);
+    const hc=HEK[s.k];
+    if(hc){const hb=document.createElement('button');hb.type='button';hb.className='homesbtn'+(hc.homes.length?'':' none');
+      hb.textContent=hc.homes.length?hc.homes.length+' swap homes · '+Math.round((hc.p10||0)*100)+'% chance →':'No swap homes, book a stay';hb.title='Chance of getting one, if you ask the 10 best homes';
+      hb.addEventListener('click',()=>window.dispatchEvent(new CustomEvent('trip:city',{detail:s.k})));mid.appendChild(hb)}
+    const f=fitOf(s);if(f){const fb=document.createElement('span');fb.className='fit f'+Math.max(0,f.v);fb.textContent=f.l;nm.append(' ',fb)}
+    const tools=document.createElement('div');tools.className='tools';
+    const btn=(t,lab,fn,dis)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',lab);if(dis)b.disabled=true;b.addEventListener('click',fn);return b};
+    const nn=document.createElement('span');nn.className='nights';nn.textContent=s.n+(s.n===1?' night':' nts');
+    tools.append(
+      btn('−','One night fewer in '+c.n,()=>{const x=state.stays.find(y=>y.id===s.id);if(x.n>1){x.n--;commit()}},s.n<=1),
+      nn,
+      btn('+','One more night in '+c.n,()=>{const x=state.stays.find(y=>y.id===s.id);if(x.n<14){x.n++;commit()}}),
+      btn('↑','Move '+c.n+' earlier',()=>move(idx,idx-1),idx===0),
+      btn('↓','Move '+c.n+' later',()=>move(idx,idx+1),idx===segs.length-1),
+      btn('✕','Remove '+c.n,()=>{state.stays=state.stays.filter(y=>y.id!==s.id);commit()})
+    );
+    li.append(g,mid,tools);
+    li.addEventListener('dragstart',e=>{dragId=s.id;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',s.id)}catch(_){}} );
+    li.addEventListener('dragover',e=>{if(!dragId)return;e.preventDefault();li.classList.add('over')});
+    li.addEventListener('dragleave',()=>li.classList.remove('over'));
+    li.addEventListener('drop',e=>{e.preventDefault();li.classList.remove('over');if(!dragId||dragId===s.id)return;
+      const from=state.stays.findIndex(y=>y.id===dragId);const to=state.stays.findIndex(y=>y.id===s.id);dragId=null;move(from,to)});
+    li.addEventListener('dragend',()=>{dragId=null;list.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});
+    list.appendChild(li);
+  });
+}
+function move(a,b){if(b<0||b>=state.stays.length)return;const [x]=state.stays.splice(a,1);state.stays.splice(b,0,x);commit()}
+
+function renderSide(segs,end){
+  const tot=document.getElementById('tot'),warn=document.getElementById('warn');
+  const n=segs.reduce((a,s)=>a+s.n,0);
+  const by={};segs.forEach(s=>by[CAT[s.k].c]=(by[CAT[s.k].c]||0)+s.n);
+  const CN={hk:'Hong Kong',kr:'Korea',uz:'Uzbekistan',jp:'Japan',tr:'Istanbul'};const byTxt=Object.keys(CN).filter(c=>by[c]).map(c=>CN[c]+' '+by[c]).join(' · ');
+  tot.textContent='';
+  [[n+' nights',''],[fmtW(Date.parse(state.start+'T00:00:00Z'))+' → '+fmtW(end),''],[byTxt,'']].forEach(([t])=>{const d=document.createElement('div');d.textContent=t;tot.appendChild(d)});
+  warn.textContent='';const items=[];
+  segs.forEach(s=>{const f=fitOf(s);if(f&&f.v<=1)items.push(CAT[s.k].n+': '+(f.v<0?'dates fall outside March to May':f.l.toLowerCase()+'. Tap its days on the calendar to see why'))});
+  const gw0=dt('04-29'),gw1=dt('05-06');
+  if(segs.some(s=>CAT[s.k].c==='jp'&&s.from<gw1&&s.to>gw0))items.push('Part of the Japan leg falls in Golden Week (29 April – 5 May)');
+  const tk=segs.find(s=>s.k==='tky');if(tk&&!(tk.from<=dt('04-14')&&tk.to>dt('04-14')))items.push('Takayama misses the spring festival night (14 April)');
+  const fl=segs.find(s=>s.k==='fly');if(fl){const wd=new Date(fl.from).getUTCDay();if(wd!==1&&wd!==4)items.push('The Tashkent → Tokyo flight ran on Mondays and Thursdays in 2026. This plan has it on a '+new Date(fl.from).toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'}))}
+  const long=segs.filter(s=>CAT[s.k].c!=='tv'&&s.n<3&&s.k!=='tas'&&s.k!=='ist'&&s.k!=='tyo'&&s.k!=='koy');
+  if(long.length)items.push('Short stays ('+long.map(s=>CAT[s.k].n).join(', ')+') leave little room for rest and work days');
+  if(!items.length){const li=document.createElement('li');li.className='ok';li.textContent='Every stay falls in good weather and avoids the holiday rushes.';warn.appendChild(li)}
+  items.forEach(t=>{const li=document.createElement('li');li.textContent=t;warn.appendChild(li)});
+}
+
+function planSummary(pl){
+  const L=layout({start:pl.start,stays:pl.stays.map(([k,n])=>({k,n}))});
+  let nights=0,swap=0;const seen=[];
+  let dist=[1];
+  L.segs.forEach(s=>{const c=CAT[s.k];if(c.c==='tv'||c.c==='tr')return;nights+=s.n;const h=HEK[s.k];const q=h?(h.p10||0):0;swap+=s.n*q;
+    if(q){const nd=new Array(dist.length+s.n).fill(0);dist.forEach((pr,i)=>{nd[i]+=pr*(1-q);nd[i+s.n]+=pr*q});dist=nd}
+    const nm=c.n.replace(/ \(.*\)/,'');if(!seen.length||seen[seen.length-1][0]!==nm)seen.push([nm,c.c])});
+  let acc=0,sure=0;for(let i=dist.length-1;i>=0;i--){acc+=dist[i];if(acc>=0.7){sure=i;break}}
+  return {from:L.segs[0].from,end:L.end,days:Math.round((L.end-L.segs[0].from)/DAY),nights,swap:Math.round(swap),sure,route:seen};
+}
+function renderPlans(){
+  const box=document.getElementById('plans');if(!box)return;box.textContent='';
+  Object.entries(PLANS).forEach(([id,pl])=>{
+    const m=planSummary(pl);const b=document.createElement('button');b.type='button';b.className='pcard';
+    b.setAttribute('aria-pressed',state.p===id?'true':'false');
+    const h=document.createElement('div');h.className='ph';const hl=document.createElement('div');const t=document.createElement('b');t.textContent='Plan '+id+' · '+pl.t;
+    const sm=document.createElement('small');sm.textContent=fmt(m.from)+' → '+fmt(m.end);hl.append(t,sm);
+    const st=document.createElement('div');st.className='pstat';st.title='70% chance of at least this many swap nights, if you ask the 10 best homes in each city';
+    const big=document.createElement('b');big.textContent=m.days+' days';const sw=document.createElement('span');sw.className='sw';sw.textContent=m.sure?m.sure+' in swaps':'few swaps';
+    const pr=document.createElement('span');pr.textContent=m.sure?'70% likely':'under 70% for any';st.append(big,sw,pr);h.append(hl,st);
+    const r=document.createElement('div');r.className='route';
+    m.route.forEach(([nm,c],i)=>{if(i){const ar=document.createElement('i');ar.textContent='→';r.appendChild(ar)}const sp=document.createElement('span');sp.className=c;sp.textContent=nm;r.appendChild(sp)});
+    const k=document.createElement('div');k.className='pk';
+    [['Dates shown','from the day Mamá lands in Istanbul to the day the Asia part ends'],['Mamá',pl.mama],['Andrés',pl.andres],['Nights away',m.nights+' (plus Istanbul and flights)'],['Swap nights','about '+m.swap+' expected of '+m.nights+'; at least '+m.sure+' with 70% odds'],['Visas',pl.visa]].forEach(([a,v])=>{const d=document.createElement('div');const bb=document.createElement('b');bb.textContent=a+': ';d.append(bb,v);k.appendChild(d)});
+    const w=document.createElement('p');w.style.margin='0';w.style.fontSize='.86rem';w.textContent=pl.why;
+    const go=document.createElement('span');go.className='pgo';go.textContent=state.p===id?'Loaded in the plan organiser ↓':'Load this plan →';
+    b.append(h,r,k,w,go);
+    b.addEventListener('click',()=>{if(state.p!==id){state=fromPlain({p:id,start:pl.start,stays:pl.stays});commit()}document.getElementById('plan').scrollIntoView({behavior:'smooth'})});
+    box.appendChild(b);
+  });
+  const rs=document.getElementById('reset');if(rs)rs.textContent='Back to Plan '+state.p+' as suggested';
+}
+function render(full){
+  const {segs,end}=layout(state);
+  renderPlans();
+  startIn.value=state.start;
+  paintCal(segs);renderList(segs);renderSide(segs,end);
+  window.__tripSegs=segs.map(s=>({k:s.k,n:s.n,from:s.from,to:s.to}));
+  window.dispatchEvent(new CustomEvent('trip:plan'));
+}
+function commit(){render(true);save()}
+
+startIn.addEventListener('change',()=>{if(/^2027-0[345]-\d\d$/.test(startIn.value)){state.start=startIn.value;commit()}});
+document.getElementById('add').addEventListener('click',()=>{state.stays.push(mk([pool.value,pool.value==='fly'||pool.value==='fhm'?1:5]));commit()});
+document.getElementById('reset').addEventListener('click',()=>{const pl=PLANS[state.p]||PLANS.A;state=fromPlain({p:state.p,start:pl.start,stays:pl.stays});commit()});
+
+/* persistence: shared plan via db when available, else this device */
+const statusEl=document.getElementById('status');
+let dbRef=null,timer=null,writing=false,pendingAgain=false,lastJSON=JSON.stringify(toPlain(state));
+const LS='samarkand-nara-plan';
+try{const raw=localStorage.getItem(LS);if(raw){state=fromPlain(JSON.parse(raw));lastJSON=JSON.stringify(toPlain(state))}}catch(_){}
+function save(){
+  const j=JSON.stringify(toPlain(state));
+  try{localStorage.setItem(LS,j)}catch(_){}
+  if(!dbRef){statusEl.textContent='Saved on this device.';return}
+  clearTimeout(timer);timer=setTimeout(flush,700);statusEl.textContent='Saving…';
+}
+async function flush(){
+  if(writing){pendingAgain=true;return}
+  const j=JSON.stringify(toPlain(state));if(j===lastJSON){statusEl.textContent='Saved. Anyone who opens this page sees this plan.';return}
+  writing=true;
+  try{await dbRef.set(JSON.parse(j));lastJSON=j;statusEl.textContent='Saved. Anyone who opens this page sees this plan.'}
+  catch(e){statusEl.textContent=e&&e.code==='permission_denied'||e&&e.code==='not_granted'?'You can view this plan but not change it. Changes stay on this device.':'Could not save online. Changes are kept on this device.'}
+  writing=false;if(pendingAgain){pendingAgain=false;flush()}
+}
+
+/* checklist on this device */
+document.querySelectorAll('#check input').forEach(c=>{try{c.checked=localStorage.getItem('snck-'+c.id)==='1'}catch(_){}
+  c.addEventListener('change',()=>{try{localStorage.setItem('snck-'+c.id,c.checked?'1':'0')}catch(_){}})});
+
+buildCal();
+trackEl.addEventListener('pointerdown',onDown);trackEl.addEventListener('pointermove',onMove);
+trackEl.addEventListener('pointerup',onUp);trackEl.addEventListener('pointercancel',onUp);
+trackEl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();state.start=shiftStart(state.start,e.key==='ArrowLeft'?-1:1);commit()}});
+render(true);
+/* scroll the calendar so the plan is in view */
+requestAnimationFrame(()=>{const box=document.getElementById('calbox');const i=ix(Date.parse(state.start+'T00:00:00Z'));box.scrollLeft=Math.max(0,(i-6)*cw())});
+
+(async()=>{
+  if(!window.claude||!window.claude.use)return;
+  let db=null;try{db=await window.claude.use('db')}catch(_){}
+  if(!db)return;
+  dbRef=db.doc('plans/main');
+  let to=setTimeout(()=>{statusEl.textContent='Saved on this device. The shared plan did not load.'},10000);
+  dbRef.onSnapshot(snap=>{
+    clearTimeout(to);
+    if(!snap.exists){statusEl.textContent='Your changes will be shared with anyone who opens this page.';return}
+    if(snap.metadata&&snap.metadata.hasPendingWrites)return;
+    const j=JSON.stringify(toPlain(fromPlain(snap.data())));
+    if(j!==JSON.stringify(toPlain(state))&&!drag){state=fromPlain(JSON.parse(j));lastJSON=j;try{localStorage.setItem(LS,j)}catch(_){}render(true)}
+    else lastJSON=j;
+    statusEl.textContent='Shared plan loaded. Changes save for everyone who opens this page.';
+  },()=>{clearTimeout(to);dbRef=null;statusEl.textContent='Saved on this device.'});
+})();
+})();
+</script>
+<script>
+/* Where to stay: HomeExchange shortlist, points for the current plan, request tracker */
+(()=>{
+const D=window.HE_DATA;if(!D)return;
+const C=D.cities,byK=Object.fromEntries(C.map(c=>[c.k,c]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=n=>n==null?'–':Math.round(n).toLocaleString('en');
+const dshort=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const ORDER=['tas','sam','bkh','khv','tyo','kam','tky','hfk','ngy','gif','kzw','toy','nar','kyo','osa','kob','koy','krs','sel','gyj','jnj','bus'];
+const LEG={uz:'Uzbekistan',jp:'Japan',kr:'Korea',hk:'Hong Kong'};
+const verdict=c=>c.usable>=8?['xv-good','Swap is realistic']:c.usable>=1?['xv-thin','Ask, keep a backup booking']:['xv-none','Book a guesthouse or ryokan'];
+const plan=()=>window.__tripSegs||[];
+
+$('sw-facts').innerHTML=`<span>Points you hold <b>${fmt(D.gp_held)} GP</b></span><span>Your Istanbul flat earns <b>about ${D.host_gp} GP a night</b> when you host</span><span>Homes found <b>${C.reduce((a,c)=>a+c.listed,0)}</b></span>`;
+
+/* supply table */
+{let h='',leg='';
+ for(const k of ORDER){const c=byK[k];if(!c)continue;
+  if(c.leg!==leg){leg=c.leg;h+=`<tr class="xgrp"><td colspan="8">${LEG[leg]}</td></tr>`}
+  const [vc,vt]=verdict(c);const p=Math.round((c.p10||0)*100);
+  h+=`<tr><td>${c.homes.length?`<button class="xlink" data-city="${k}">${esc(c.n)}</button>`:esc(c.n)} <small style="color:var(--muted)">${esc(c.role)}</small></td><td>${dshort(c.dates[0])} → ${dshort(c.dates[1])}</td><td class="num">${c.listed}</td><td class="num">${c.usable}</td><td class="num">${c.cal}</td><td class="num">${fmt(c.med)}</td><td><span class="xbar" style="width:${Math.max(2,p*.7)}px"></span>${c.usable?p+'%':'–'}</td><td><span class="xverdict ${vc}">${vt}</span></td></tr>`}
+ const tb=document.querySelector('#sw-supply tbody');tb.innerHTML=h;
+ tb.addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(b)openCity(b.dataset.city)});
+}
+
+/* ---------- points for the current plan ---------- */
+const LSM='samarkand-nara-swapmodes';let modes={};
+try{modes=JSON.parse(localStorage.getItem(LSM)||'{}')||{}}catch(_){modes={}}
+const modeOf=k=>modes[k]||(byK[k]&&byK[k].usable>=1?'swap':'paid');
+let modeRef=null,modeTimer=null;
+function saveModes(){try{localStorage.setItem(LSM,JSON.stringify(modes))}catch(_){}
+ if(!modeRef)return;clearTimeout(modeTimer);modeTimer=setTimeout(()=>{modeRef.set({modes}).catch(()=>{})},600)}
+function renderCalc(){
+ const segs=plan().filter(s=>byK[s.k]);let tot=0,sw=0,paid=0;
+ $('sw-stops').innerHTML=segs.length?segs.map(s=>{const c=byK[s.k];const m=modeOf(s.k);const g=m==='swap'?(c.med||0)*s.n:0;tot+=g;if(m==='swap')sw+=s.n;else paid+=s.n;
+  const warn=m==='swap'&&!c.usable?' · no swap homes here':m==='swap'&&c.usable<3?' · very few homes':'';
+  return `<div class="xstop"><div class="xn"><b>${esc(c.n)} · ${s.n} night${s.n===1?'':'s'}</b><small>${new Date(s.from).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})} → ${new Date(s.to).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})} · ${c.med?fmt(c.med)+' GP a night':'no homes listed'}${warn}</small></div>
+  <span class="xseg" role="group" aria-label="Stay type for ${esc(c.n)}"><button type="button" data-k="${s.k}" data-m="swap" aria-pressed="${m==='swap'}">Swap</button><button type="button" data-k="${s.k}" data-m="paid" aria-pressed="${m!=='swap'}">Paid</button></span>
+  <span class="xgp">${m==='swap'?fmt(g)+' GP':'–'}</span></div>`}).join(''):`<div class="xempty"><b>No stays in the plan yet.</b><span class="xnote">Add stays in the plan organiser above and they appear here.</span></div>`;
+ const held=D.gp_held,gap=Math.max(0,tot-held),host=Math.ceil(gap/D.host_gp);
+ $('sw-total').innerHTML=`<div class="eyebrow">Points this plan needs</div><div class="big">${fmt(tot)} GP</div>
+  <div class="xmeter" aria-hidden="true"><i class="${tot>held?'over':''}" style="width:${Math.min(100,tot/Math.max(held,1)*100)}%"></i></div>
+  <div>${tot<=held?`You hold ${fmt(held)} GP, so ${fmt(held-tot)} GP would be left over.`:`You hold ${fmt(held)} GP, so you are <b>${fmt(gap)} GP short</b>. Hosting your Istanbul flat for about <b>${host} night${host>1?'s':''}</b> before spring would cover it.`}</div>
+  <div class="xnote">${sw} nights as swaps, ${paid} paid. Istanbul and the flights are left out. A reciprocal swap with a host who wants Istanbul costs no points.</div>`;
+}
+$('sw-stops').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;modes[b.dataset.k]=b.dataset.m;saveModes();renderCalc()});
+
+/* ---------- request tracker ---------- */
+const LST='samarkand-nara-requests';let track={};
+try{track=JSON.parse(localStorage.getItem(LST)||'{}')||{}}catch(_){track={}}
+let trackRef=null,trackTimer=null;
+const ST=[['','Not asked yet'],['asked','Request sent'],['yes','Host said yes'],['no','Host said no'],['gone','Not available']];
+const tstatus=t=>$('sw-tstatus').textContent=t;
+function saveTrack(){try{localStorage.setItem(LST,JSON.stringify(track))}catch(_){}
+ if(!trackRef){tstatus('Request notes save on this device.');return}
+ clearTimeout(trackTimer);trackTimer=setTimeout(async()=>{try{await trackRef.set({items:track});tstatus('Request notes are shared with everyone who opens this page.')}catch(_){tstatus('Saved on this device. The shared copy could not be updated.')}},600)}
+
+/* ---------- city browser: one collapsible panel per city ---------- */
+const accEl=$('sw-acc');const openSet=new Set();const showAll=new Set();let hl=null;
+const LEGEND=`<div class="xlegend"><span><i style="background:var(--good)"></i>match 7+</span><span><i style="background:var(--tile)"></i>4–6</span><span><i style="background:var(--muted)"></i>under 4 or no score</span><span><i style="background:var(--saffron)"></i>asked</span><span><i style="background:var(--lapis)"></i>yes</span><span><i style="background:var(--cinnabar)"></i>no</span></div>`;
+['sw-sort','sw-rooms','sw-mom','sw-no'].forEach(id=>$(id).addEventListener('change',renderCity));
+function searchUrl(c,f,t){const dl=6/111,dn=6/(111*Math.cos(c.lat*Math.PI/180));
+ return `https://www.homeexchange.com/search-v2/Map%20area?bounds=${(c.lat-dl).toFixed(4)}%2C${(c.lon-dn).toFixed(4)}%2C${(c.lat+dl).toFixed(4)}%2C${(c.lon+dn).toFixed(4)}&adults=2&date_ranges=${f}_${t}`}
+const isoD=t=>new Date(t).toISOString().slice(0,10);
+function listFor(k){const c=byK[k];let hs=c.homes.slice();
+ if($('sw-rooms').checked)hs=hs.filter(h=>!h.room);
+ if($('sw-mom').checked)hs=hs.filter(h=>h.mom!==false);
+ if($('sw-no').checked)hs=hs.filter(h=>!['no','gone'].includes((track[h.id]||{}).s));
+ const key={match:h=>-(h.sc??-1)*10+h.km/10,km:h=>h.km,gp:h=>h.gp,station:h=>h.stm??9e9}[$('sw-sort').value];
+ return hs.sort((a,b)=>key(a)-key(b))}
+function color(h){const s=(track[h.id]||{}).s;if(s==='asked')return'var(--saffron)';if(s==='no'||s==='gone')return'var(--cinnabar)';if(s==='yes')return'var(--lapis)';return h.sc>=7?'var(--good)':h.sc>=4?'var(--tile)':'var(--muted)'}
+const CTRY={uz:'Uzbekistan',jp:'Japan',kr:'Korea',hk:'Hong Kong'};
+function cityOrder(){const inPlan=[];plan().forEach(s=>{if(byK[s.k]&&byK[s.k].homes.length&&!inPlan.includes(s.k))inPlan.push(s.k)});
+ const rest=ORDER.filter(k=>byK[k]&&byK[k].homes.length&&!inPlan.includes(k));return {inPlan,rest}}
+function summaryHTML(k){const c=byK[k];const segs=plan().filter(s=>s.k===k);
+ const best=Math.max(-1,...c.homes.map(h=>h.sc??-1));const st={asked:0,yes:0};c.homes.forEach(h=>{const s=(track[h.id]||{}).s;if(s in st)st[s]++});
+ const when=segs.length?segs.map(s=>`${dshort(isoD(s.from))} → ${dshort(isoD(s.to))}`).join(' and '):'';
+ return `<span class="xcn"><b>${esc(c.n)}</b><span class="xcc ${c.leg}">${CTRY[c.leg]||''}</span>${when?`<span class="xplan">In your plan: ${when}</span>`:''}</span><span class="xchev" aria-hidden="true">›</span>
+  <span class="xcm"><span><b>${c.homes.length}</b> home${c.homes.length===1?'':'s'}</span><span>best match <b>${best>=0?best+'/10':'–'}</b></span><span><b>${Math.round((c.p10||0)*100)}%</b> chance of a swap</span><span><b>${fmt(c.med)}</b> GP/night</span>${st.asked?`<span><b>${st.asked}</b> asked</span>`:''}${st.yes?`<span style="color:var(--good)"><b>${st.yes}</b> said yes</span>`:''}</span>`}
+function mapSVG(k,hs){const c=byK[k];const R=Math.max(5.5,...hs.map(h=>h.km))*1.08,sc=140/R,cx=150,cy=150,cos=Math.cos(c.lat*Math.PI/180);
+ let m=`<rect x="0" y="0" width="300" height="300" fill="var(--paper)" rx="8"/>`;
+ for(const r of [1,3,5])if(r<=R)m+=`<circle cx="${cx}" cy="${cy}" r="${r*sc}" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${cx+r*sc*0.71+3}" y="${cy-r*sc*0.71-3}" font-size="9" fill="var(--muted)" font-family="IBM Plex Mono,monospace">${r} km</text>`;
+ m+=`<path d="M${cx-6} ${cy}h12M${cx} ${cy-6}v12" stroke="var(--ink)" stroke-width="1.5"/><text x="${cx+8}" y="${cy+14}" font-size="10" fill="var(--ink)" font-family="Figtree,sans-serif">centre</text>`;
+ hs.forEach((h,i)=>{const x=cx+(h.lon-c.lon)*111*cos*sc,y=cy-(h.lat-c.lat)*111*sc;
+  m+=`<g class="xdot" data-id="${h.id}" data-city="${k}" style="cursor:pointer"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hl===h.id?8:6}" fill="${color(h)}" stroke="var(--surface)" stroke-width="1.5"/><text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" font-size="7.5" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono,monospace" pointer-events="none">${i+1}</text><title>${esc(h.t)}</title></g>`});
+ return m}
+function cardHTML(h,i){const t=track[h.id]||{};const s=t.s||'';
+ const fl=[];if(h.cal)fl.push('<span class="xflag ok">calendar open</span>');if(h.room)fl.push('<span class="xflag">private room</span>');
+ if(h.recip)fl.push('<span class="xflag">prefers reciprocal</span>');if(h.mom===false)fl.push('<span class="xflag warn">loft bed or stairs</span>');
+ if(h.min>5)fl.push(`<span class="xflag">min ${h.min} nights</span>`);
+ const near=[h.stm!=null?`<span>station <b>${h.stm<1000?h.stm+' m':(h.stm/1000).toFixed(1)+' km'}</b></span>`:'',h.indep!=null?`<span>cafés <b>${h.indep}</b></span>`:''].join('');
+ return `<article class="xmini st-${s}${hl===h.id?' hl':''}" id="xh${h.id}">
+  <div class="xph">${h.thumb?`<img src="he/${esc(h.thumb)}" alt="First listing photo of ${esc(h.t)}" loading="lazy">`:''}<span class="xscore ${h.sc>=7?'hi':''}">${h.sc!=null?h.sc+'/10':'–'}</span><span class="xpin">${i+1}</span></div>
+  <div class="xbody"><h4>${esc(h.t)}</h4>
+   <div class="xkv"><span><b>${h.gp}</b> GP</span><span><b>${h.km}</b> km</span><span>sleeps <b>${h.cap}</b></span>${near}<span>answers <b>${h.react}%</b></span></div>
+   ${h.note?`<div class="xwhy">${esc(h.note)}</div>`:''}
+   ${fl.length?`<div class="xflags">${fl.join('')}</div>`:''}
+   <div class="xacts"><a href="https://www.homeexchange.com/homes/view/${h.id}" target="_blank" rel="noopener">Open listing</a><a href="https://www.google.com/maps/search/?api=1&query=${h.lat},${h.lon}" target="_blank" rel="noopener">Map</a></div>
+   <div class="xreq"><select id="xs-${h.id}" data-id="${h.id}" aria-label="Request status">${ST.map(([v,l])=>`<option value="${v}"${v===s?' selected':''}>${l}</option>`).join('')}</select><input id="xt-${h.id}" data-id="${h.id}" placeholder="Note" value="${esc(t.n||'')}" aria-label="Note"></div>
+  </div></article>`}
+const PAGE=10;
+function bodyHTML(k){const c=byK[k];const hs=listFor(k);
+ const ps=plan().find(s=>s.k===k);let f=c.dates[0],t=c.dates[1];if(ps){f=isoD(ps.from);t=isoD(ps.to)}
+ const info=`<div class="xnote">Searched for ${dshort(c.dates[0])} → ${dshort(c.dates[1])}. ${c.usable} usable of ${c.listed} listed. <a href="${searchUrl(c,f,t)}" target="_blank" rel="noopener">See live availability for ${dshort(f)} → ${dshort(t)}</a></div>`;
+ if(!hs.length)return info+`<div class="xempty"><b>No homes match these filters in ${esc(c.n)}.</b><span class="xnote">Turn a filter off, or plan a paid stay here.</span></div>`;
+ const shown=showAll.has(k)?hs:hs.slice(0,PAGE);
+ return info+`<div class="xbrowse"><div class="xmap"><svg viewBox="0 0 300 300" role="img" aria-label="Map of homes around ${esc(c.n)}">${mapSVG(k,hs)}</svg>${LEGEND}</div>
+  <div class="xmini-list">${shown.map(cardHTML).join('')}${hs.length>shown.length?`<button type="button" class="xmore" data-more="${k}">Show all ${hs.length} homes</button>`:''}</div></div>`}
+function buildAcc(){const {inPlan,rest}=cityOrder();let h='';
+ const panel=k=>`<details class="xcity" data-k="${k}"${openSet.has(k)?' open':''}><summary>${summaryHTML(k)}</summary><div class="xcbody">${openSet.has(k)?bodyHTML(k):''}</div></details>`;
+ if(inPlan.length)h+=`<p class="xgrp-h">In your plan</p>`+inPlan.map(panel).join('');
+ if(rest.length)h+=`<p class="xgrp-h">Other cities searched</p>`+rest.map(panel).join('');
+ accEl.innerHTML=h}
+function renderCity(){
+ accEl.querySelectorAll('details.xcity').forEach(d=>{const k=d.dataset.k;d.querySelector('summary').innerHTML=summaryHTML(k);if(d.open)d.querySelector('.xcbody').innerHTML=bodyHTML(k)})}
+accEl.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.xcity'))return;const k=d.dataset.k;
+ if(d.open){openSet.add(k);d.querySelector('.xcbody').innerHTML=bodyHTML(k)}else openSet.delete(k)},true);
+accEl.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){showAll.add(m.dataset.more);renderCity();return}
+ const g=e.target.closest('.xdot');if(g){hl=+g.dataset.id;renderCity();const el=$('xh'+hl);el&&el.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+accEl.addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT')return;const id=t.dataset.id;track[id]=Object.assign({},track[id],{s:t.value,at:new Date().toISOString().slice(0,10)});saveTrack();renderCity()});
+accEl.addEventListener('input',e=>{const t=e.target;if(t.tagName!=='INPUT')return;const id=t.dataset.id;track[id]=Object.assign({},track[id],{n:t.value.slice(0,200)});saveTrack()});
+function openCity(k){const c=byK[k];if(!(c&&c.homes.length)){$('sw-supply').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const d=accEl.querySelector(`details[data-k="${k}"]`);if(!d)return;if(!d.open)d.open=true;else{openSet.add(k);d.querySelector('.xcbody').innerHTML=bodyHTML(k)}
+ d.scrollIntoView({behavior:'smooth',block:'start'})}
+window.addEventListener('trip:city',e=>openCity(e.detail));
+let lastOrder='';
+window.addEventListener('trip:plan',()=>{renderCalc();if(document.activeElement&&document.activeElement.closest('#sw-acc'))return;
+ const o=JSON.stringify(cityOrder());if(o!==lastOrder){lastOrder=o;buildAcc()}else renderCity()});
+renderCalc();lastOrder=JSON.stringify(cityOrder());buildAcc();
+
+/* ---------- shared storage ---------- */
+(async()=>{
+ if(!window.claude||!window.claude.use)return;
+ let db=null;try{db=await window.claude.use('db')}catch(_){}
+ if(!db)return;
+ modeRef=db.doc('swaps/modes');trackRef=db.doc('swaps/requests');
+ modeRef.onSnapshot(snap=>{if(!snap.exists||(snap.metadata&&snap.metadata.hasPendingWrites))return;
+   const v=snap.data();const clean={};if(v&&v.modes&&typeof v.modes==='object')for(const [k,m] of Object.entries(v.modes))if(byK[k]&&(m==='swap'||m==='paid'))clean[k]=m;
+   if(JSON.stringify(clean)!==JSON.stringify(modes)){modes=clean;try{localStorage.setItem(LSM,JSON.stringify(modes))}catch(_){}renderCalc()}},()=>{modeRef=null});
+ const to=setTimeout(()=>tstatus('Saved on this device. The shared notes did not load.'),10000);
+ trackRef.onSnapshot(snap=>{clearTimeout(to);
+   if(!snap.exists){tstatus('Request notes will be shared with anyone who opens this page.');return}
+   if(snap.metadata&&snap.metadata.hasPendingWrites)return;
+   const v=snap.data();const items=(v&&v.items&&typeof v.items==='object')?v.items:{};const clean={};
+   for(const [k,x] of Object.entries(items)){if(x&&typeof x==='object')clean[k]={s:ST.some(s=>s[0]===x.s)?x.s:'',n:String(x.n||'').slice(0,200),at:String(x.at||'').slice(0,10)}}
+   if(JSON.stringify(clean)!==JSON.stringify(track)&&!(document.activeElement&&document.activeElement.closest('#sw-acc input'))){track=clean;try{localStorage.setItem(LST,JSON.stringify(track))}catch(_){}renderCity()}
+   tstatus('Request notes are shared with everyone who opens this page.')},()=>{clearTimeout(to);trackRef=null;tstatus('Request notes save on this device.')});
+})();
+})();
+</script>
+</body>
+</html>
