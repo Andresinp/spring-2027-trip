@@ -180,6 +180,12 @@ th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:
 .homesbtn.none{color:var(--muted);border-color:var(--line)}
 #swaps .sub{display:grid;gap:14px;padding-top:12px}
 #swaps h3{font-size:1.3rem}
+.costwrap{margin-top:24px;display:grid;gap:10px}.costwrap h3{margin:0}
+.ctop{display:flex;flex-wrap:wrap;gap:10px 28px}.ctop div{display:grid}.ctop b{font-size:1.6rem;font-variant-numeric:tabular-nums}.ctop span{font-size:.85rem;color:var(--muted)}
+.cnote{font-size:.88rem;color:var(--muted);margin:0;max-width:80ch}
+.ctab small{color:var(--muted)}.ctab td{vertical-align:top}
+.q{font-size:.8rem;white-space:nowrap}.qd{color:var(--good)}.qt{color:var(--saffron)}.qo{color:var(--cinnabar)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--muted);font-size:.8rem}.q{white-space:normal}}
 .uztips{margin-top:1.5rem}.uztips .xnote{font-size:.88rem;color:var(--muted)}
 #swaps .xnote{font-size:.88rem;color:var(--muted);max-width:80ch}
 #swaps .xfacts{display:flex;flex-wrap:wrap;gap:8px 26px;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
@@ -332,6 +338,11 @@ button.xlink{background:none;border:0;padding:0;color:var(--lapis);text-decorati
       <p class="status" id="status">Changes save on this device.</p>
     </aside>
   </div>
+  <div class="costwrap">
+    <h3>What this plan costs to get around</h3>
+    <p class="cnote">Recalculated from the dates above every time you move a stay or change the nights. Prices come from the searches logged 8–14 December 2026 (per person, one way, in euros). Each leg says if its price was found for that exact day or is the usual price for those weeks.</p>
+    <div id="cost" aria-live="polite"></div>
+  </div>
 </section>
 
 <section id="swaps" aria-labelledby="sw-h">
@@ -478,7 +489,8 @@ button.xlink{background:none;border:0;padding:0;color:var(--lapis);text-decorati
 <section id="flights" aria-labelledby="fl-h">
   <div class="col"><p class="eyebrow">Flights · prices found 8 December 2026</p>
   <h2 id="fl-h">What the flights cost</h2>
-  <p>One-way fares per person in euros, without checked bags, mostly from Google Flights. Prices change daily; treat them as a guide. Every price found is kept in the trip folder, so a new plan can be costed without searching again. Plan start dates were moved to the cheapest days: A two days earlier, B one day later, C three days later.</p></div>
+  <p>One-way fares per person in euros, without checked bags, mostly from Google Flights. Prices change daily; treat them as a guide. Every price found is kept in the trip folder, so a new plan can be costed without searching again. Plan start dates were moved to the cheapest days: A two days earlier, B one day later, C three days later.</p>
+  <p><b>This table is the snapshot from 9 December.</b> The plan cards and the plan organiser now work the cost out live from each plan’s own dates, with the Uzbek trains included. Change a stay there and every leg is priced again.</p></div>
   <div class="tbl"><table>
     <thead><tr><th>Plan and dates</th><th>Mamá</th><th>Andrés</th><th>Both</th></tr></thead>
     <tbody>
@@ -810,7 +822,7 @@ function planSummary(pl){
     if(q){const nd=new Array(dist.length+s.n).fill(0);dist.forEach((pr,i)=>{nd[i]+=pr*(1-q);nd[i+s.n]+=pr*q});dist=nd}
     const nm=c.n.replace(/ \(.*\)/,'');if(!seen.length||seen[seen.length-1][0]!==nm)seen.push([nm,c.c])});
   let acc=0,sure=0;for(let i=dist.length-1;i>=0;i--){acc+=dist[i];if(acc>=0.7){sure=i;break}}
-  return {from:L.segs[0].from,end:L.end,days:Math.round((L.end-L.segs[0].from)/DAY),nights,swap:Math.round(swap),sure,route:seen};
+  return {cost:legTotals(tripLegs(L.segs)),from:L.segs[0].from,end:L.end,days:Math.round((L.end-L.segs[0].from)/DAY),nights,swap:Math.round(swap),sure,route:seen};
 }
 function renderPlans(){
   const box=document.getElementById('plans');if(!box)return;box.textContent='';
@@ -825,7 +837,7 @@ function renderPlans(){
     const r=document.createElement('div');r.className='route';
     m.route.forEach(([nm,c],i)=>{if(i){const ar=document.createElement('i');ar.textContent='→';r.appendChild(ar)}const sp=document.createElement('span');sp.className=c;sp.textContent=nm;r.appendChild(sp)});
     const k=document.createElement('div');k.className='pk';
-    [['Dates shown','from the day Mamá lands in Istanbul to the day the Asia part ends'],['Mamá',pl.mama],['Andrés',pl.andres],['Nights away',m.nights+' (plus Istanbul and flights)'],['Swap nights','about '+m.swap+' expected of '+m.nights+'; at least '+m.sure+' with 70% odds'],['Visas',pl.visa]].forEach(([a,v])=>{const d=document.createElement('div');const bb=document.createElement('b');bb.textContent=a+': ';d.append(bb,v);k.appendChild(d)});
+    [['Dates shown','from the day Mamá lands in Istanbul to the day the Asia part ends'],['Mamá',pl.mama],['Andrés',pl.andres],['Nights away',m.nights+' (plus Istanbul and flights)'],['Flights and trains','about '+eur(m.cost.both)+' for both (Mamá '+eur(m.cost.m)+', Andrés '+eur(m.cost.a)+') at these dates'],['Swap nights','about '+m.swap+' expected of '+m.nights+'; at least '+m.sure+' with 70% odds'],['Visas',pl.visa]].forEach(([a,v])=>{const d=document.createElement('div');const bb=document.createElement('b');bb.textContent=a+': ';d.append(bb,v);k.appendChild(d)});
     const w=document.createElement('p');w.style.margin='0';w.style.fontSize='.86rem';w.textContent=pl.why;
     const go=document.createElement('span');go.className='pgo';go.textContent=state.p===id?'Loaded in the plan organiser ↓':'Load this plan →';
     b.append(h,r,k,w,go);
@@ -834,11 +846,79 @@ function renderPlans(){
   });
   const rs=document.getElementById('reset');if(rs)rs.textContent='Back to Plan '+state.p+' as suggested';
 }
+/* travel costs from the logged prices (searched 8–14 Dec 2026); the page re-prices every leg from the plan's own dates */
+const PL={ist:'IST',hkg:'HKG',bus:'PUS',gyj:'GYJ',jnj:'JNJ',sel:'SEL',tas:'TAS',sam:'SAM',bkh:'BKH',khv:'KHV'};
+const GATE={IST:'IST',HKG:'HKG',PUS:'SEL',GYJ:'SEL',JNJ:'SEL',SEL:'SEL',TAS:'TAS',SAM:'TAS',BKH:'TAS',KHV:'TAS'};
+const PN={IST:'Istanbul',HKG:'Hong Kong',PUS:'Busan',GYJ:'Gyeongju',JNJ:'Jeonju',SEL:'Seoul',TAS:'Tashkent',SAM:'Samarkand',BKH:'Bukhara',KHV:'Khiva',BOG:'Bogotá',FCO:'Rome',MXP:'Milan'};
+const KR=['PUS','GYJ','JNJ','SEL'];
+const rng=(a,b,v,o)=>{const [m1,d1]=a.split('-').map(Number),[m2,d2]=b.split('-').map(Number);for(let t=Date.UTC(Y,m1-1,d1);t<=Date.UTC(Y,m2-1,d2);t+=DAY){const d=new Date(t);o[(d.getUTCMonth()+1)+'-'+d.getUTCDate()]=v}return o};
+const FARE={
+ 'BOG-IST':{how:'Turkish Airlines via Panama; the ticket goes on to Belgrade and she gets off in Istanbul',typ:745,range:['3-21','3-28'],days:{'3-21':751,'3-22':690,'3-23':690,'3-24':824,'3-25':690,'3-26':690,'3-27':731,'3-28':690},src:'turkishairlines.com, 9 Dec'},
+ 'IST-HKG':{how:'Turkish Airlines nonstop, evening flight (cheapest that day)',typ:392,range:['3-14','4-7'],days:Object.assign(rng('4-1','4-5',446,{}),{'3-18':446,'3-20':565,'3-23':446,'3-25':446,'3-26':391,'3-27':446,'3-28':446,'3-29':391,'4-6':418,'4-7':446}),src:'Google Flights, 8 Dec'},
+ 'IST-TAS':{how:'Qanot Sharq or Turkish Airlines nonstop, about 4½ h',typ:217,range:['3-12','4-24'],days:{'3-17':233,'3-26':200},src:'Google Flights, 8 Dec'},
+ 'HKG-PUS':{how:'HK Express nonstop, about 3½ h; fare has cabin bag only, Mamá’s checked bag is extra',typ:150,range:['3-28','4-13'],days:{'3-28':209,'3-29':168,'3-30':168,'3-31':144,'4-1':192,'4-2':168,'4-3':194,'4-4':147,'4-5':144,'4-6':133,'4-7':144,'4-8':192,'4-9':171,'4-10':135,'4-11':135,'4-12':120,'4-13':120},src:'Google Flights, 8 Dec'},
+ 'SEL-TAS':{how:'cheapest that day, 1 stop (Uzbekistan Airways HY512 nonstop not priced on Google)',typ:400,range:['4-7','6-10'],days:{'4-12':395,'4-13':378,'4-14':415},src:'Google Flights, 8 Dec'},
+ 'TAS-SEL':{how:'cheapest that day, 1 stop (nonstop night flights not priced on Google)',typ:341,range:['4-1','5-31'],days:Object.assign(rng('5-4','5-8',325,{}),{'4-12':400,'4-13':400}),src:'Google Flights, 8 Dec'},
+ 'SEL-IST':{how:'cheapest that day, often 1 stop (Korean Air nonstop €550–900, Turkish €1,100)',typ:430,range:['4-10','5-11'],days:Object.assign(rng('4-13','4-15',400,{}),rng('4-16','4-19',440,{}),rng('4-23','4-29',435,{}),{'4-10':553,'4-12':446,'4-20':322,'4-21':446,'4-22':457,'4-30':648,'5-1':553,'5-2':393,'5-3':380,'5-4':336,'5-5':380,'5-6':321,'5-7':367,'5-8':380,'5-9':400,'5-10':321,'5-11':337}),src:'Google Flights, 8 Dec'},
+ 'TAS-IST':{how:'Turkish Airlines or partner; €148 on Tuesdays and Saturdays',wd:{2:148,6:148},typ:230,range:['4-24','6-10'],days:{'4-30':257},src:'Google Flights, 8 Dec'},
+ 'SEL-FCO':{how:'nonstop Seoul → Rome, about 13½ h',typ:560,range:['4-18','5-15'],days:{'4-20':559,'4-22':612,'5-6':507},src:'Google Flights and Kiwi, 9 Dec'},
+ 'TAS-MXP':{how:'Qanot Sharq nonstop Tashkent → Milan, about 7 h',typ:300,range:['4-18','5-15'],days:{'5-1':291},src:'Google Flights, 9 Dec'},
+ 'FCO-BOG':{how:'Turkish Airlines Rome → Istanbul (about 10 h stop) → Bogotá, 23 kg bag included',typ:600,range:['4-18','5-15'],days:{'4-23':632,'5-2':579},src:'Google Flights and Kiwi, 9 Dec'},
+ 'MXP-BOG':{how:'Turkish Airlines Milan → Istanbul (about 10 h stop) → Bogotá, 23 kg bag included',typ:600,range:['4-18','5-15'],days:{'5-2':574,'5-9':627},src:'Google Flights and Kiwi, 9 Dec'},
+ 'IST-BOG':{how:'Turkish Airlines nonstop (Wed, Fri, Sun)',typ:1250,range:['4-18','5-15'],days:{},src:'Google Flights, 9 Dec'},
+ 'TAS-SAM':{how:'Afrosiyob fast train, about 2 h 15, economy',fixed:23},'SAM-TAS':{how:'Afrosiyob fast train, economy',fixed:23},
+ 'SAM-BKH':{how:'Afrosiyob fast train, about 1 h 40, economy',fixed:15},'BKH-SAM':{how:'Afrosiyob fast train, economy',fixed:15},
+ 'BKH-KHV':{how:'Jaloliddin Manguberdi fast train 11:14 → 14:42, economy',fixed:25},'KHV-BKH':{how:'fast train, economy',fixed:25},
+ 'KHV-TAS':{how:'Jaloliddin Manguberdi fast train, about 7 h 40, economy',fixed:58},'TAS-KHV':{how:'fast train, economy',fixed:58},
+ 'TAS-BKH':{how:'Afrosiyob fast train, about 4 h, economy',fixed:37},'BKH-TAS':{how:'Afrosiyob fast train, economy',fixed:37}
+};
+const dkey=t=>{const d=new Date(t);return (d.getUTCMonth()+1)+'-'+d.getUTCDate()};
+const kt=k=>{const [m,d]=k.split('-').map(Number);return Date.UTC(Y,m-1,d)};
+function fare(a,b,t){
+  if(KR.includes(a)&&KR.includes(b))return{eur:null,q:'ground',how:'KTX train or express bus inside Korea'};
+  let key=a+'-'+b,f=FARE[key],via='';
+  if(!f){const k2=GATE[a]+'-'+GATE[b];if(FARE[k2]&&k2!==key){f=FARE[k2];via=' (priced from '+PN[GATE[a]]+' to '+PN[GATE[b]]+')'}}
+  if(!f)return{eur:null,q:'none',how:'no price logged for this route'};
+  if(f.fixed!=null)return{eur:f.fixed,q:'fixed',how:f.how+via};
+  const k=dkey(t),inR=t>=kt(f.range[0])&&t<=kt(f.range[1]);
+  if(f.days[k]!=null)return{eur:f.days[k],q:'day',how:f.how+via,src:f.src};
+  if(f.wd&&inR){const w=new Date(t).getUTCDay();return{eur:f.wd[w]!=null?f.wd[w]:f.typ,q:f.wd[w]!=null?'day':'typ',how:f.how+via,src:f.src}}
+  return{eur:f.typ,q:inR?'typ':'out',how:f.how+via,src:f.src};
+}
+function tripLegs(segs){
+  const real=segs.filter(s=>PL[s.k]);if(!real.length)return [];
+  const L=[];const add=(t,a,b,who)=>L.push({t,a,b,who,...fare(a,b,t)});
+  add(real[0].from-DAY,'BOG',PL[real[0].k],'mama');
+  for(let i=0;i+1<real.length;i++){const a=PL[real[i].k],b=PL[real[i+1].k];if(a!==b)add(real[i].to,a,b,'both')}
+  const last=real[real.length-1],x=PL[last.k],g=GATE[x],t=last.to;
+  if(x!=='IST'){add(t,x,'IST','andres');
+    if(g==='SEL'){add(t,x,'FCO','mama');add(t+2*DAY,'FCO','BOG','mama')}
+    else if(g==='TAS'){add(t,x,'MXP','mama');add(t+2*DAY,'MXP','BOG','mama')}
+    else add(t,x,'BOG','mama')}
+  else add(t,'IST','BOG','mama');
+  return L;
+}
+function legTotals(L){let m=0,a=0,miss=0,est=0;L.forEach(l=>{if(l.eur==null){miss++;return}if(l.q==='typ'||l.q==='out')est++;if(l.who!=='andres')m+=l.eur;if(l.who!=='mama')a+=l.eur});return{m,a,both:m+a,miss,est}}
+const eur=n=>'€'+Math.round(n).toLocaleString('en');
+const QL={day:['priced for this day','qd'],typ:['usual price those weeks','qt'],out:['not searched for this date: re-check','qo'],fixed:['fixed train fare','qd'],ground:['not priced (about €10–40)','qt'],none:['not priced','qo']};
+const WHO={mama:'Mamá',andres:'Andrés',both:'Both'};
+function renderCost(segs){
+  const box=document.getElementById('cost');if(!box)return;
+  const L=tripLegs(segs),T=legTotals(L);
+  const pl=PLANS[state.p];let diff='';
+  if(pl){const B=legTotals(tripLegs(layout({start:pl.start,stays:pl.stays.map(([k,n])=>({k,n}))}).segs)).both;const d=Math.round(T.both-B);
+    diff=d===0?'Same as Plan '+state.p+' as suggested.':(d>0?'€'+d.toLocaleString('en')+' more':'€'+(-d).toLocaleString('en')+' less')+' than Plan '+state.p+' as suggested ('+eur(B)+').'}
+  const rows=L.map(l=>{const [ql,qc]=QL[l.q];return '<tr><td>'+fmtW(l.t)+'</td><td><b>'+PN[l.a]+' → '+PN[l.b]+'</b><br><small>'+esc(l.how)+'</small></td><td>'+WHO[l.who]+'</td><td class="num">'+(l.eur==null?'–':eur(l.eur)+(l.who==='both'?' each':''))+'</td><td><span class="q '+qc+'">'+ql+'</span></td></tr>'}).join('');
+  box.innerHTML='<div class="ctop"><div><b>'+eur(T.both)+'</b><span>both, flights and trains</span></div><div><b>'+eur(T.m)+'</b><span>Mamá, from Bogotá and back</span></div><div><b>'+eur(T.a)+'</b><span>Andrés, from Istanbul and back</span></div></div>'+
+   '<p class="cnote">'+diff+(T.est?' '+T.est+' leg'+(T.est>1?'s use':' uses')+' a usual price, not one for the exact day.':'')+(T.miss?' '+T.miss+' leg'+(T.miss>1?'s are':' is')+' not priced.':'')+' Mamá’s 2 nights in Italy, bag fees and trains inside Korea are not included.</p>'+
+   '<div class="tbl"><table class="ctab stack"><thead><tr><th>Day</th><th>Leg</th><th>Who</th><th class="num">Price</th><th>Basis</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(full){
   const {segs,end}=layout(state);
   renderPlans();
   startIn.value=state.start;
-  paintCal(segs);renderList(segs);renderSide(segs,end);
+  paintCal(segs);renderList(segs);renderSide(segs,end);renderCost(segs);
   window.__tripSegs=segs.map(s=>({k:s.k,n:s.n,from:s.from,to:s.to}));
   window.dispatchEvent(new CustomEvent('trip:plan'));
 }
