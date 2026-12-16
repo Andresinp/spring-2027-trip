@@ -455,6 +455,22 @@ button.xlink{background:none;border:0;padding:0;color:var(--lapis);text-decorati
   <li>A guided day in each of the three cities comes to roughly <b>€350–500 for both</b>.</li>
   <li>Ask for a licensed guide who speaks Spanish. Samarkand and Bukhara have some, and Mamá would follow everything.</li></ul>
   <p class="xnote">Prices checked online on 14 December 2026 from Seat61, Pixidia, Tourmania, getesimpal and guide listings, not on a booking screen. Guide prices are listings, not quotes. Details are in research_notes/Uzbekistan trains and guides.</p></div>
+  <div class="col uztips" id="uzextras"><h3>Extras we chose: a ballet night, the old Jewish quarter, wine and a Sufi shrine</h3>
+  <p>These are from a cross-check with the Lonely Planet <i>Central Asia</i> guide (2010), with details checked again online on 16 December 2026.</p>
+  <ul>
+  <li><b>Ballet or opera at the Navoi Theatre, Tashkent.</b> A grand 1947 theatre where each side hall is decorated in the style of a different Uzbek region. Shows start at 18:00 or 19:00 and last about 2 hours. Tickets are on <a href="https://iticket.uz/en/venues/bolshoi-theater-named-after-a-navoi" target="_blank" rel="noopener">iTicket.uz (the theatre's official seller)</a>. The programme is only published to 9 January 2027 so far; April usually appears in February or March. In April 2026 the theatre held an international ballet festival (4–24 April), so look for that again.
+    <div class="tbl"><table><thead><tr><th>Seats (Cinderella, Jan 2027 prices)</th><th class="num">Price each, with fee</th></tr></thead><tbody>
+    <tr><td><b>Stalls, centre, rows 6–12: our pick.</b> Best view, and no stairs for Mamá</td><td class="num">330,000 som ≈ €24</td></tr>
+    <tr><td>Back stalls, raised, centre: the good-value seat</td><td class="num">220,000 som ≈ €16</td></tr>
+    <tr><td>First balcony</td><td class="num">165,000 som ≈ €12</td></tr>
+    <tr><td>Upper balcony and side boxes: stairs and a partial view</td><td class="num">110,000 som ≈ €8</td></tr>
+    </tbody></table></div>
+    Choose a ballet (no language needed): <i>Swan Lake</i>, <i>Giselle</i>, or the Uzbek <i>Lazgi</i>. <b>Which evening:</b> Plan C has two free Tashkent evenings, Mon 29 and Tue 30 March. In Plan B both Tashkent nights follow a long journey (the flight from Seoul on 16 April, the 7½-hour train from Khiva on 30 April), so 16 April only works if the flight lands before about 15:00.</li>
+  <li><b>Samarkand's old Jewish quarter.</b> A short walk behind the Registan into a lived-in neighbourhood (founded 1843): the Gumbaz synagogue (1891, still in use), the Dovudi bathhouse opposite (1893) and quiet lanes with small mosques. <b>The visit must be arranged ahead</b> (visitors who just turn up are sometimes turned away). Not on a Saturday, and not during Passover (21–29 April 2027). Entry was about 50,000 som (≈ €4) in 2023. The easiest way is a guided walk such as <a href="https://www.getyourguide.com/samarkand-l32506/discover-jewish-legacy-in-samarkand-t923760/" target="_blank" rel="noopener">“Discover Jewish Legacy in Samarkand”</a>, which can include a Bukharan Jewish lunch.</li>
+  <li><b>Wine tasting at the Khovrenko winery, Samarkand.</b> Founded in the 1860s, with a small museum (captions in Russian). About <b>$20 for some 10 small glasses</b>: dry wines, then sweet wines and brandy. Open about 11:00–18:00 and closed one day a week, so call first (+998 90 212 38 20). Best in a late afternoon, by taxi.</li>
+  <li><b>Maybe: the Naqshband Sufi shrine near Bukhara.</b> 20 minutes by taxi (≈ €3–5 return with the driver waiting). Free or up to ≈ €1.50. Pilgrims walk round an old “wishing tree” and fill jugs at a holy well. Go on a weekday morning (Friday is the busiest), and combine it with the emir's summer palace for an easy half-day.</li>
+  </ul>
+  <p class="xnote">Prices and opening times from iTicket.uz, GetYourGuide, Tripadvisor, Trip.com, Lonely Planet and travel guides, December 2026. 1 € ≈ 13,500 som. Dress modestly at the synagogue and the shrine.</p></div>
 </section>
 
 <section id="hongkong" class="country hkg" aria-labelledby="hk-h">
@@ -585,6 +601,9 @@ button.xlink{background:none;border:0;padding:0;color:var(--lapis);text-decorati
     <li><input type="checkbox" id="ck7"><label for="ck7">Get travel insurance with medical cover for both. Check the age limit, since Mamá will be 72–73</label></li>
     <li><input type="checkbox" id="ck8"><label for="ck8">Korea: 4–6 weeks before, scan Andrés's passport on k-eta.go.kr (official site or app only; copycat sites charge 10–20 times more)</label></li>
     <li><input type="checkbox" id="ck9"><label for="ck9">Korea: fill in the free e-Arrival Card in the 3 days before landing (Mamá always; Andrés if he has no K-ETA)</label></li>
+    <li><input type="checkbox" id="ck10"><label for="ck10">Ballet in Tashkent: in February check the April programme on iTicket.uz (Navoi Theatre) and book centre stalls, rows 6–12, for a free Tashkent evening</label></li>
+    <li><input type="checkbox" id="ck11"><label for="ck11">Samarkand Jewish quarter: book the synagogue visit or the guided walk 2–3 weeks ahead (not a Saturday, not 21–29 April)</label></li>
+    <li><input type="checkbox" id="ck12"><label for="ck12">Samarkand wine tasting: a few days before, call Khovrenko (+998 90 212 38 20) to check which day it is closed</label></li>
   </ul>
 </section>
 
@@ -629,9 +648,9 @@ ROWS.forEach(r=>{if(!r.k)return;const a=new Array(RN).fill(null);r.r.forEach(([s
 
 const CAT={
  ist:{n:'Istanbul',c:'tr',w:'ist',note:'Meet, and Mamá rests after the 16-hour flight'},
- tas:{n:'Tashkent',c:'uz',w:'tas',note:'Chorsu bazaar, the Khast Imam library, the metro'},
- sam:{n:'Samarkand',c:'uz',w:'sam',note:'Shah-i-Zinda, Registan, Gur-e-Amir, Urgut on Sunday'},
- bkh:{n:'Bukhara',c:'uz',w:'bkh',note:'Old town on foot, Chor Minor, a Gijduvan ceramics day'},
+ tas:{n:'Tashkent',c:'uz',w:'tas',note:'Chorsu bazaar, the Khast Imam library, the metro, a ballet evening'},
+ sam:{n:'Samarkand',c:'uz',w:'sam',note:'Shah-i-Zinda, Registan, Gur-e-Amir, the old Jewish quarter, a wine tasting, Urgut on Sunday'},
+ bkh:{n:'Bukhara',c:'uz',w:'bkh',note:'Old town on foot, Chor Minor, a Gijduvan ceramics day, maybe the Naqshband shrine'},
  khv:{n:'Khiva',c:'uz',w:'khv',note:'Walled inner town. Fast train from Bukhara'},
  fly:{n:'Night flight Tashkent → Tokyo',c:'tv',w:null,note:'Uzbekistan Airways to Narita, about 7½ h'},
  tyo:{n:'Tokyo (Yanaka)',c:'jp',w:'tyo',note:'Two quiet days to get over the jet lag'},
