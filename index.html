@@ -180,7 +180,7 @@ th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:
 .homesbtn.none{color:var(--muted);border-color:var(--line)}
 #swaps .sub{display:grid;gap:14px;padding-top:12px}
 #swaps h3{font-size:1.3rem}
-.pcard .ped{display:block;color:var(--saffron,#e0a526);font-weight:600}.pstat .pdiff{display:block;font-size:.75rem;color:var(--saffron,#e0a526)}#backplan{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;padding:10px 18px;border-radius:999px;border:1px solid #86AEE6;background:#1D4E89;color:#fff;font:600 .95rem/1.2 inherit;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}#backplan[hidden]{display:none}.stay.flash{outline:3px solid var(--saffron);outline-offset:2px;transition:outline-color .3s}.costwrap{margin-top:24px;display:grid;gap:10px}.costwrap h3{margin:0}
+.pcard .ped{display:block;color:var(--saffron,#e0a526);font-weight:600}.pstat .pdiff{display:block;font-size:.75rem;color:var(--saffron,#e0a526)}#backplan{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;padding:10px 18px;border-radius:999px;border:1px solid #86AEE6;background:#1D4E89;color:#fff;font:600 .95rem/1.2 inherit;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}#backplan[hidden]{display:none}.stay.flash{outline:3px solid var(--saffron);outline-offset:2px;transition:outline-color .3s}.homeleg{border:1px dashed var(--muted);border-radius:10px;padding:12px 14px;display:grid;gap:8px}.homeleg .hh span{color:var(--muted);font-size:.9rem}.homeleg .hrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.homeleg select{max-width:100%;margin-left:4px}.homeleg .hlegs{margin:0;padding-left:1.1rem;display:grid;gap:4px;font-size:.92rem}.homeleg .hlegs small{color:var(--muted)}.homeleg .hnote{margin:0;font-size:.88rem;color:var(--muted)}.homeleg .tools{display:flex;gap:6px;align-items:center}.costwrap{margin-top:24px;display:grid;gap:10px}.costwrap h3{margin:0}
 .ctop{display:flex;flex-wrap:wrap;gap:10px 28px}.ctop div{display:grid}.ctop b{font-size:1.6rem;font-variant-numeric:tabular-nums}.ctop span{font-size:.85rem;color:var(--muted)}
 .cnote{font-size:.88rem;color:var(--muted);margin:0;max-width:80ch}
 .ctab small{color:var(--muted)}.ctab td{vertical-align:top}
@@ -331,6 +331,7 @@ button.xlink{background:none;border:0;padding:0;color:var(--lapis);text-decorati
         <button id="reset" type="button">Back to suggested plan</button>
       </div>
       <ol class="stays" id="stays"></ol>
+      <div class="homeleg" id="homeleg" aria-live="polite"></div>
     </div>
     <aside class="side" aria-label="Plan summary">
       <div class="tot" id="tot"></div>
@@ -687,11 +688,12 @@ const PLANS={
     visa:'Uzbekistan e-visa online; Korea: no visa, Mamá needs no K-ETA (65+), Andrés most likely not either',why:'The most swap homes: the Silk Road first, then Korea as the blossom crowds ease.'}
 };
 const DEFAULT={p:'A',...PLANS.A};
+const HOME0={via:'eu',n:2,andres:false};
 let uid=0;const mk=([k,n])=>({id:'s'+(++uid),k,n});
 let state=fromPlain(DEFAULT);
 
 function fromPlain(p){
-  const s={p:'A',start:DEFAULT.start,stays:[]};
+  const s={p:'A',start:DEFAULT.start,stays:[],home:{...HOME0}};
   if(p&&PLANS[p.p])s.p=p.p;
   if(p&&typeof p.start==='string'&&/^2027-0[345]-\d\d$/.test(p.start))s.start=p.start;
   const arr=Array.isArray(p&&p.stays)?p.stays:[];
@@ -699,9 +701,10 @@ function fromPlain(p){
     if(CAT[k])s.stays.push(mk([k,Math.max(1,Math.min(14,parseInt(n,10)||1))]))});
   if(s.stays.some(x=>CAT[x.k].c==='jp')){s.stays=[];s.start=(PLANS[s.p]||PLANS.A).start}
   if(!s.stays.length)(PLANS[s.p]||PLANS.A).stays.forEach(x=>s.stays.push(mk(x)));
+  const h=p&&p.home;if(h&&typeof h==='object'){if(['eu','ist','direct'].includes(h.via))s.home.via=h.via;s.home.n=Math.max(0,Math.min(10,parseInt(h.n,10)||0));s.home.andres=!!h.andres}
   return s;
 }
-const toPlain=s=>({p:s.p,start:s.start,stays:s.stays.map(x=>[x.k,x.n])});
+const toPlain=s=>({p:s.p,start:s.start,stays:s.stays.map(x=>[x.k,x.n]),home:s.home});
 
 function layout(s){
   let t=Date.parse(s.start+'T00:00:00Z');const out=[];
@@ -847,13 +850,13 @@ function planSummary(pl){
     if(q){const nd=new Array(dist.length+s.n).fill(0);dist.forEach((pr,i)=>{nd[i]+=pr*(1-q);nd[i+s.n]+=pr*q});dist=nd}
     const nm=c.n.replace(/ \(.*\)/,'');if(!seen.length||seen[seen.length-1][0]!==nm)seen.push([nm,c.c])});
   let acc=0,sure=0;for(let i=dist.length-1;i>=0;i--){acc+=dist[i];if(acc>=0.7){sure=i;break}}
-  return {cost:legTotals(tripLegs(L.segs)),from:L.segs[0].from,end:L.end,days:Math.round((L.end-L.segs[0].from)/DAY),nights,swap:Math.round(swap),sure,route:seen};
+  return {cost:legTotals(tripLegs(L.segs,pl.home)),from:L.segs[0].from,end:L.end,days:Math.round((L.end-L.segs[0].from)/DAY),nights,swap:Math.round(swap),sure,route:seen};
 }
 function renderPlans(){
   const box=document.getElementById('plans');if(!box)return;box.textContent='';
   Object.entries(PLANS).forEach(([id,pl])=>{
-    const mine=state.p===id?{start:state.start,stays:state.stays.map(x=>[x.k,x.n])}:null;
-    const edited=!!mine&&JSON.stringify(mine)!==JSON.stringify({start:pl.start,stays:pl.stays});
+    const mine=state.p===id?{start:state.start,stays:state.stays.map(x=>[x.k,x.n]),home:state.home}:null;
+    const edited=!!mine&&JSON.stringify(mine)!==JSON.stringify({start:pl.start,stays:pl.stays,home:HOME0});
     const m=planSummary(edited?mine:pl);const m0=edited?planSummary(pl):m;const b=document.createElement('button');b.type='button';b.className='pcard';
     b.setAttribute('aria-pressed',state.p===id?'true':'false');
     const h=document.createElement('div');h.className='ph';const hl=document.createElement('div');const t=document.createElement('b');t.textContent='Plan '+id+' · '+pl.t;
@@ -892,6 +895,7 @@ const FARE={
  'TAS-MXP':{how:'Qanot Sharq nonstop Tashkent → Milan, about 7 h',typ:300,range:['4-18','5-15'],days:{'5-1':291},src:'Google Flights, 9 Dec'},
  'FCO-BOG':{how:'Turkish Airlines Rome → Istanbul (about 10 h stop) → Bogotá, 23 kg bag included',typ:600,range:['4-18','5-15'],days:{'4-23':632,'5-2':579},src:'Google Flights and Kiwi, 9 Dec'},
  'MXP-BOG':{how:'Turkish Airlines Milan → Istanbul (about 10 h stop) → Bogotá, 23 kg bag included',typ:600,range:['4-18','5-15'],days:{'5-2':574,'5-9':627},src:'Google Flights and Kiwi, 9 Dec'},
+ 'SEL-BOG':{how:'no direct flight exists: KLM via Amsterdam, 1 stop, about 24–29 h (cheaper fares via Canada or the USA need a Canadian or US visa)',typ:1150,range:['4-15','5-10'],days:{'4-22':1068,'5-1':1239},src:'Google Flights, 8 Dec'},
  'IST-BOG':{how:'Turkish Airlines nonstop (Wed, Fri, Sun)',typ:1250,range:['4-18','5-15'],days:{},src:'Google Flights, 9 Dec'},
  'TAS-SAM':{how:'Afrosiyob fast train, about 2 h 15, economy',fixed:23},'SAM-TAS':{how:'Afrosiyob fast train, economy',fixed:23},
  'SAM-BKH':{how:'Afrosiyob fast train, about 1 h 40, economy',fixed:15},'BKH-SAM':{how:'Afrosiyob fast train, economy',fixed:15},
@@ -912,17 +916,21 @@ function fare(a,b,t){
   if(f.wd&&inR){const w=new Date(t).getUTCDay();return{eur:f.wd[w]!=null?f.wd[w]:f.typ,q:f.wd[w]!=null?'day':'typ',how:f.how+via,src:f.src}}
   return{eur:f.typ,q:inR?'typ':'out',how:f.how+via,src:f.src};
 }
-function tripLegs(segs){
+const EUC={SEL:'FCO',TAS:'MXP'};
+function tripLegs(segs,home){
+  home=home||HOME0;
   const real=segs.filter(s=>PL[s.k]);if(!real.length)return [];
   const L=[];const add=(t,a,b,who)=>L.push({t,a,b,who,...fare(a,b,t)});
   add(real[0].from-DAY,'BOG',PL[real[0].k],'mama');
   for(let i=0;i+1<real.length;i++){const a=PL[real[i].k],b=PL[real[i+1].k];if(a!==b)add(real[i].to,a,b,'both')}
-  const last=real[real.length-1],x=PL[last.k],g=GATE[x],t=last.to;
-  if(x!=='IST'){add(t,x,'IST','andres');
-    if(g==='SEL'){add(t,x,'FCO','mama');add(t+2*DAY,'FCO','BOG','mama')}
-    else if(g==='TAS'){add(t,x,'MXP','mama');add(t+2*DAY,'MXP','BOG','mama')}
-    else add(t,x,'BOG','mama')}
-  else add(t,'IST','BOG','mama');
+  const last=real[real.length-1],x=PL[last.k],g=GATE[x],t=last.to,n=home.n;
+  if(x==='IST'){add(t,'IST','BOG','mama');return L}
+  let via=home.via;const eu=EUC[g];if(via==='eu'&&!eu)via='ist';if(via==='direct'&&g!=='SEL')via=eu?'eu':'ist';
+  if(via==='eu'){
+    if(home.andres){add(t,x,eu,'both');add(t+n*DAY,eu,'IST','andres')}else{add(t,x,'IST','andres');add(t,x,eu,'mama')}
+    add(t+n*DAY,eu,'BOG','mama')}
+  else if(via==='ist'){add(t,x,'IST','both');add(t+n*DAY,'IST','BOG','mama')}
+  else{add(t,x,'IST','andres');add(t,x,'BOG','mama')}
   return L;
 }
 function legTotals(L){let m=0,a=0,miss=0,est=0;L.forEach(l=>{if(l.eur==null){miss++;return}if(l.q==='typ'||l.q==='out')est++;if(l.who!=='andres')m+=l.eur;if(l.who!=='mama')a+=l.eur});return{m,a,both:m+a,miss,est}}
@@ -931,21 +939,51 @@ const QL={day:['priced for this day','qd'],typ:['usual price those weeks','qt'],
 const WHO={mama:'Mamá',andres:'Andrés',both:'Both'};
 function renderCost(segs){
   const box=document.getElementById('cost');if(!box)return;
-  const L=tripLegs(segs),T=legTotals(L);
+  const L=tripLegs(segs,state.home),T=legTotals(L);
   const pl=PLANS[state.p];let diff='';
-  if(pl){const B=legTotals(tripLegs(layout({start:pl.start,stays:pl.stays.map(([k,n])=>({k,n}))}).segs)).both;const d=Math.round(T.both-B);
+  if(pl){const B=legTotals(tripLegs(layout({start:pl.start,stays:pl.stays.map(([k,n])=>({k,n}))}).segs,HOME0)).both;const d=Math.round(T.both-B);
     diff=d===0?'Same as Plan '+state.p+' as suggested.':(d>0?'€'+d.toLocaleString('en')+' more':'€'+(-d).toLocaleString('en')+' less')+' than Plan '+state.p+' as suggested ('+eur(B)+').'}
   const rows=L.map(l=>{const [ql,qc]=QL[l.q];return '<tr><td>'+fmtW(l.t)+'</td><td><b>'+PN[l.a]+' → '+PN[l.b]+'</b><br><small>'+esc(l.how)+'</small></td><td>'+WHO[l.who]+'</td><td class="num">'+(l.eur==null?'–':eur(l.eur)+(l.who==='both'?' each':''))+'</td><td><span class="q '+qc+'">'+ql+'</span></td></tr>'}).join('');
   box.innerHTML='<div class="ctop"><div><b>'+eur(T.both)+'</b><span>both, flights and trains</span></div><div><b>'+eur(T.m)+'</b><span>Mamá, from Bogotá and back</span></div><div><b>'+eur(T.a)+'</b><span>Andrés, from Istanbul and back</span></div></div>'+
-   '<p class="cnote">'+diff+(T.est?' '+T.est+' leg'+(T.est>1?'s use':' uses')+' a usual price, not one for the exact day.':'')+(T.miss?' '+T.miss+' leg'+(T.miss>1?'s are':' is')+' not priced.':'')+' Mamá’s 2 nights in Italy, bag fees and trains inside Korea are not included.</p>'+
+   '<p class="cnote">'+diff+(T.est?' '+T.est+' leg'+(T.est>1?'s use':' uses')+' a usual price, not one for the exact day.':'')+(T.miss?' '+T.miss+' leg'+(T.miss>1?'s are':' is')+' not priced.':'')+' '+homeStayNote()+'Bag fees and trains inside Korea are not included.</p>'+
    '<div class="tbl"><table class="ctab stack"><thead><tr><th>Day</th><th>Leg</th><th>Who</th><th class="num">Price</th><th>Basis</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+/* going home: how Mamá (and Andrés) leave Asia */
+const homeEl=document.getElementById('homeleg');
+function homeCity(){const segs=layout(state).segs.filter(s=>PL[s.k]);if(!segs.length)return null;const x=PL[segs[segs.length-1].k];return {x,g:GATE[x],eu:EUC[GATE[x]]}}
+function homeStayNote(){const h=state.home,c=homeCity();if(!c||c.x==='IST'||!h.n)return '';const via=h.via==='eu'&&c.eu?'eu':h.via==='direct'?null:'ist';if(!via)return '';
+  return (via==='eu'?(h.andres?'Your ':'Mamá’s ')+h.n+' night'+(h.n>1?'s':'')+' in '+PN[c.eu]:'Mamá’s '+h.n+' night'+(h.n>1?'s':'')+' in Istanbul (at home)')+(via==='eu'?' (hotel) not included. ':' cost nothing. ')}
+function renderHome(segs){
+  if(!homeEl)return;homeEl.textContent='';const c=homeCity();if(!c)return;
+  const h=state.home,real=segs.filter(s=>PL[s.k]),t=real[real.length-1].to,from=PN[c.x];
+  const hd=document.createElement('div');hd.className='hh';hd.innerHTML='<b>Going home</b> <span>after '+esc(from)+', '+fmtW(t)+'</span>';homeEl.appendChild(hd);
+  if(c.x==='IST'){const p=document.createElement('p');p.textContent='The trip ends in Istanbul: Mamá flies Istanbul → Bogotá nonstop on Turkish Airlines.';homeEl.appendChild(p);return}
+  const opts=[];if(c.eu)opts.push(['eu','Via '+PN[c.eu]+': a rest stop in Europe, then Turkish Airlines home (bag included)']);
+  opts.push(['ist','Via Istanbul with Andrés, rest at home, then the nonstop to Bogotá']);
+  if(c.g==='SEL')opts.push(['direct','Straight home from Seoul (no direct flight: 1–2 stops, 24 h or more)']);
+  let via=h.via;if(!opts.some(o=>o[0]===via))via=opts[0][0];
+  const row=document.createElement('div');row.className='hrow';
+  const lab=document.createElement('label');lab.textContent='Mamá goes home ';const sel=document.createElement('select');
+  opts.forEach(([v,tx])=>{const o=document.createElement('option');o.value=v;o.textContent=tx;if(v===via)o.selected=true;sel.appendChild(o)});
+  sel.addEventListener('change',()=>{state.home.via=sel.value;if(sel.value!=='direct'&&!state.home.n)state.home.n=2;commit()});lab.appendChild(sel);row.appendChild(lab);
+  if(via!=='direct'){const where=via==='eu'?PN[c.eu]:'Istanbul';const tl=document.createElement('div');tl.className='tools';
+    const b=(tx,al,fn,dis)=>{const e=document.createElement('button');e.type='button';e.textContent=tx;e.setAttribute('aria-label',al);if(dis)e.disabled=true;e.addEventListener('click',fn);return e};
+    const nn=document.createElement('span');nn.className='nights';nn.textContent=h.n+(h.n===1?' night':' nts')+' in '+where;
+    tl.append(b('−','One night fewer in '+where,()=>{if(state.home.n>0){state.home.n--;commit()}},h.n<=0),nn,b('+','One more night in '+where,()=>{if(state.home.n<10){state.home.n++;commit()}},h.n>=10));row.appendChild(tl)}
+  homeEl.appendChild(row);
+  if(via==='eu'){const cb=document.createElement('label');cb.className='hchk';const i=document.createElement('input');i.type='checkbox';i.checked=!!h.andres;
+    i.addEventListener('change',()=>{state.home.andres=i.checked;commit()});cb.append(i,' Andrés stays in '+PN[c.eu]+' too, then flies to Istanbul');homeEl.appendChild(cb)}
+  const ul=document.createElement('ul');ul.className='hlegs';const L=tripLegs(segs,{...h,via});
+  L.filter(l=>l.t>=t).forEach(l=>{const li=document.createElement('li');li.innerHTML='<b>'+fmtW(l.t)+'</b> · '+WHO[l.who]+': '+PN[l.a]+' → '+PN[l.b]+(l.eur!=null?' · '+eur(l.eur)+(l.who==='both'?' each':''):' · not priced')+'<br><small>'+esc(l.how)+'</small>';ul.appendChild(li)});
+  homeEl.appendChild(ul);
+  const back=L.filter(l=>l.b==='BOG'&&l.who==='mama').pop();if(back){const p=document.createElement('p');p.className='hnote';p.textContent='Mamá leaves for Bogotá on '+fmtW(back.t)+(via==='direct'?'. This is the longest option: about a day of travel with changes, so the rest stop in Europe is kinder.':'. Turkish Airlines goes via Istanbul with a long stop; she lands in Bogotá the next day.');homeEl.appendChild(p)}
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(full){
   const {segs,end}=layout(state);
   renderPlans();
   startIn.value=state.start;
-  paintCal(segs);renderList(segs);renderSide(segs,end);renderCost(segs);
+  paintCal(segs);renderList(segs);renderSide(segs,end);renderHome(segs);renderCost(segs);
   window.__tripSegs=segs.map(s=>({k:s.k,n:s.n,from:s.from,to:s.to}));
   window.dispatchEvent(new CustomEvent('trip:plan'));
 }
